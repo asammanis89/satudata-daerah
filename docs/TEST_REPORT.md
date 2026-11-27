@@ -54,3 +54,10 @@ response; the following requests succeeded.
 
 ## Not verified
 Desktop-width screenshots (pane was narrow), screen reader, files near the 2 MB / 5,000-row limits on the live platform (covered by unit tests only).
+
+## Redesign re-check (2026-11-27, "Statistical Bulletin")
+`npm run typecheck` ✔ · `npm test` (SQLite) ✔ 44 / 44 · `npm run build` ✔ · anti-slop grep empty. MariaDB suite not re-run: the only
+server change is one added column (`organization_acronym`) in the `/v1/stats` popular query.
+Browser (local, 1280 px and 375 px): home, catalogue register, dataset page, workspace dashboard and dataset list render; no
+horizontal scroll at 375 px. Found and fixed: `row g-5` gutters overflowed the container on narrow screens (12 px) → `g-4 gx-lg-5`.
+Live v6: home headline, footer link "API data terbuka", catalogue (9 rows, Newsreader headings), `/api/health` ok.
