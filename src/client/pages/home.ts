@@ -2,32 +2,32 @@ import '../styles/app.css';
 import { api } from '../lib/api';
 import { $, emptyState, formatDate, html, setHtml } from '../lib/dom';
 import { mountPublic } from '../lib/layout';
-import { number, statCard } from '../lib/ui';
+import { number } from '../lib/ui';
 
 mountPublic('home');
 
 const [stats, topics] = await Promise.all([api('/v1/stats').catch(() => null), api('/v1/topics').catch(() => null)]);
 
 if (stats) {
-  setHtml(
-    $('#home-stats'),
-    html`${statCard('database', 'navy', stats.totals.datasets, 'Dataset terbit')}
-      ${statCard('building', 'saffron', stats.totals.organizations, 'Produsen data')}
-      ${statCard('table', 'green', number(stats.totals.rows), 'Baris data')}
-      ${statCard('download', 'red', number(stats.totals.downloads), 'Total unduhan')}`,
-  );
-  setHtml($('#home-recent'), html`${stats.recent.map((d: any) => html`<li class="list-group-item d-flex justify-content-between gap-2"><a href="/data.html?slug=${d.slug}">${d.title}</a><span class="small text-muted text-nowrap">${d.organization_acronym} · ${formatDate(d.published_at)}</span></li>`)}`);
-  setHtml($('#home-popular'), html`${stats.popular.map((d: any) => html`<li class="list-group-item d-flex justify-content-between gap-2"><a href="/data.html?slug=${d.slug}">${d.title}</a><span class="small text-muted text-nowrap"><i class="bi bi-download me-1" aria-hidden="true"></i>${number(Number(d.download_count))}</span></li>`)}`);
+  const figures: [unknown, string][] = [
+    [stats.totals.datasets, 'dataset terbit'],
+    [stats.totals.organizations, 'produsen data'],
+    [number(stats.totals.rows), 'baris data'],
+    [number(stats.totals.downloads), 'unduhan'],
+  ];
+  setHtml($('#home-stats'), html`${figures.map(([v, l]) => html`<div><div class="figure-num">${v}</div><div class="figure-label">${l}</div></div>`)}`);
+  const entry = (d: any, meta: unknown) => html`<li><a href="/data.html?slug=${d.slug}">${d.title}</a><div class="meta">${meta}</div></li>`;
+  setHtml($('#home-recent'), html`${stats.recent.map((d: any) => entry(d, `${d.organization_acronym} · terbit ${formatDate(d.published_at)}`))}`);
+  setHtml($('#home-popular'), html`${stats.popular.map((d: any) => entry(d, `${d.organization_acronym} · ${number(Number(d.download_count))} unduhan`))}`);
 }
 
 if (topics) {
   setHtml(
     $('#home-topics'),
-    html`${topics.data.map(
-      (t: any) => html`<div class="col-6 col-md-4 col-lg-3"><a class="topic-tile" href="/katalog.html?topic=${t.slug}">
-        <i class="bi bi-${t.icon}" aria-hidden="true"></i><span><span class="fw-semibold d-block">${t.name}</span><span class="small text-muted">${t.dataset_count} dataset</span></span></a></div>`,
-    )}`,
+    html`${topics.data.map((t: any) => html`<li><a href="/katalog.html?topic=${t.slug}"><span class="index-name">${t.name}</span><span class="index-count">${t.dataset_count}</span></a></li>`)}`,
   );
+  const popular = [...topics.data].sort((a: any, b: any) => b.dataset_count - a.dataset_count).slice(0, 3);
+  setHtml($('#search-hints'), html`Sering dicari: ${popular.map((t: any) => html`<a href="/katalog.html?topic=${t.slug}">${t.name}</a>`)}`);
 } else {
-  setHtml($('#home-topics'), emptyState('exclamation-triangle', 'Gagal memuat topik.'));
+  setHtml($('#home-topics'), html`<li>${emptyState('exclamation-triangle', 'Gagal memuat topik.')}</li>`);
 }

@@ -34,6 +34,6 @@ rows = json.load(urllib.request.urlopen("${base}/datasets/${example}/data?limit=
     </div></div>
     <div class="card"><div class="table-responsive"><table class="table table-stack mb-0">
       <thead><tr><th>Metode</th><th>Endpoint</th><th>Keterangan</th><th>Coba</th></tr></thead>
-      <tbody>${endpoints.map(([m, path, desc, url]) => html`<tr><td data-label="Metode"><span class="badge badge-role">${m}</span></td><td data-label="Endpoint" class="mono">/api/v1${path}</td><td data-label="Keterangan" class="small">${desc}</td><td data-label="Coba"><a class="btn btn-sm btn-light" href="${url}" target="_blank" rel="noopener">Buka</a></td></tr>`)}</tbody>
+      <tbody>${endpoints.map(([m, path, desc, url]) => html`<tr><td data-label="Metode"><span class="mono">${m}</span></td><td data-label="Endpoint" class="mono">/api/v1${path}</td><td data-label="Keterangan" class="small">${desc}</td><td data-label="Coba"><a class="btn btn-sm btn-light" href="${url}" target="_blank" rel="noopener">Buka</a></td></tr>`)}</tbody>
     </table></div></div>`,
 );

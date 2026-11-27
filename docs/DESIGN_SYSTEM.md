@@ -1,17 +1,38 @@
-# SatuData Daerah — Design System "Indigo & Cyan"
+# SatuData Daerah — Design System "Statistical Bulletin"
 
-Data-forward and calm: indigo for structure and actions, cyan as the "data" accent. Tokens share names with the other projects.
+Redesigned 2026-11-27. Source of direction: `design-system/satudata-daerah/MASTER.md` (ui-ux-pro-max: Accessible & Ethical style,
+Editorial Grid layout, "News Editorial" type pairing) and the vectorlab anti-slop rules. The portal should read like a printed statistics
+bulletin: paper, ink, thin rules, figures set in a monospace face. It deliberately does not share a shell with the other portfolio apps.
 
+## Tokens (`src/client/styles/app.css`)
 | Token | Value | Use | Contrast |
 |---|---|---|---|
-| primary | `#4338ca` | buttons, links, chart series | 7.9:1 on white |
-| deep | `#1e1b5c` | sidebar, hero | — |
-| accent | `#22d3ee` | search button, focus ring, quality bar | dark text on cyan 8.5:1 |
-| tint | `#eef2ff` | nav active, header row in exports | active nav text 8.9:1 |
-| banner | `#155e75` on `#cffafe` | demo banner | 6.5:1 |
-| type badge | `#0e7490` on `#ecfeff` | column types | 5.2:1 |
-| statuses | draft grey, diajukan amber, revisi red, terbit green (same values as LaporWarga badges, ≥ 6:1) | | |
+| paper | `#fbfaf7` | page background | — |
+| ink | `#0b1220` | text, 4px masthead rule, section rules, search button | 17.9:1 on paper |
+| ink-2 | `#334155` | body copy | 9.9:1 |
+| muted | `#5a6474` | labels, metadata | 5.7:1 on paper, 5.4:1 on table stripe |
+| rule | `#ddd8cc` | 1px dividers | — |
+| primary | `#1e40af` | links, primary download, chart series, active tab | 8.4:1 on paper |
+| accent | `#15803d` | "terbit" status dot, accent button | white on accent 5.0:1 |
+| danger / warning | `#b42318` / `#92400e` | revision status, alerts | ≥ 6:1 |
 
-Components specific to this app: search hero, topic tiles, dataset cards (whole card clickable), quality meter (`role="meter"`),
-column-structure table with type badges, issue lists (errors vs warnings), drag-and-drop dropzone, code blocks for API examples,
-quick-chart builder with an accessible data table.
+Type: **Newsreader** 500–700 (headings), **IBM Plex Sans** 400–600 (body, UI), **IBM Plex Mono** 400–500 (figures, API keys, table
+numbers, metadata lines). Radius 4px. No shadows, no gradients, no glass, no icon circles.
+
+## Layout and components
+- **Masthead** (public and workspace): 4px ink rule on top, logo, text nav. Public nav: *Katalog data · Topik · Masuk*. The API
+  reference is linked from the footer ("Untuk pengembang") and from every dataset page, not from the main nav.
+- **Workspace**: the same masthead plus a tab row (Dasbor, Kelola dataset, …). No sidebar.
+- **Home**: lede with serif headline and a bordered search bar; a row of four figures divided by vertical rules; a two-column
+  topic index (name + count, like a table of contents); ruled lists for "Baru terbit" and "Paling banyak diunduh".
+- **Catalogue**: a register — one ruled row per dataset (kicker with topic and producer, serif title, summary, mono meta line),
+  filters in a plain left column, sort and result range in the register toolbar.
+- **Dataset page**: document header (kicker, title, description) over a 2px rule; preview, quick chart and column structure as
+  ruled sections; side panels for downloads, a metadata table, API access and version history.
+- **Status**: coloured dot + text (no pastel pills). Column types: mono text.
+- Quality meter keeps `role="meter"`; chart keeps its hidden data table.
+
+## Anti-slop check (2026-11-27)
+`grep` over `src`, `scripts` and generated HTML: no `backdrop-filter`, `conic-gradient`, `radial-gradient`, pill wrappers; CTAs are
+solid fills; inputs carry no decorative icons (password toggle only); empty states are text + icon, no illustrations. List frames,
+row dividers and search chrome kept.

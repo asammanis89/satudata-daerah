@@ -2,7 +2,7 @@ import '../styles/app.css';
 import type { Role } from '../../shared/constants';
 import { ROLE_LABELS } from '../../shared/constants';
 import { api } from './api';
-import { $, confirmDialog, html, initials, raw, setHtml, showError, toast } from './dom';
+import { $, confirmDialog, html, raw, setHtml, showError, toast } from './dom';
 
 export interface CurrentUser {
   id: number;
@@ -14,27 +14,26 @@ export interface CurrentUser {
 interface NavItem {
   key: string;
   label: string;
-  icon: string;
   href: string;
   roles: Role[];
-  section: string;
 }
 
+const ALL: Role[] = ['admin', 'walidata', 'produsen'];
 const NAV: NavItem[] = [
-  { key: 'dashboard', label: 'Dasbor', icon: 'grid-1x2', href: '/app/dashboard.html', roles: ['admin', 'walidata', 'produsen'], section: 'Utama' },
-  { key: 'datasets', label: 'Kelola Dataset', icon: 'database', href: '/app/datasets.html', roles: ['admin', 'walidata', 'produsen'], section: 'Data' },
-  { key: 'portal', label: 'Lihat Portal Publik', icon: 'box-arrow-up-right', href: '/katalog.html', roles: ['admin', 'walidata', 'produsen'], section: 'Data' },
-  { key: 'topics', label: 'Topik', icon: 'tags', href: '/app/topics.html', roles: ['admin', 'walidata'], section: 'Data Master' },
-  { key: 'organizations', label: 'Produsen Data', icon: 'building', href: '/app/organizations.html', roles: ['admin', 'walidata'], section: 'Data Master' },
-  { key: 'users', label: 'Manajemen Akun', icon: 'person-gear', href: '/app/users.html', roles: ['admin'], section: 'Administrasi' },
-  { key: 'activity', label: 'Log Aktivitas', icon: 'clock-history', href: '/app/activity.html', roles: ['admin'], section: 'Administrasi' },
-  { key: 'account', label: 'Akun & Kata Sandi', icon: 'shield-lock', href: '/app/account.html', roles: ['admin', 'walidata', 'produsen'], section: 'Akun' },
+  { key: 'dashboard', label: 'Dasbor', href: '/app/dashboard.html', roles: ALL },
+  { key: 'datasets', label: 'Kelola dataset', href: '/app/datasets.html', roles: ALL },
+  { key: 'topics', label: 'Topik', href: '/app/topics.html', roles: ['admin', 'walidata'] },
+  { key: 'organizations', label: 'Produsen data', href: '/app/organizations.html', roles: ['admin', 'walidata'] },
+  { key: 'users', label: 'Manajemen akun', href: '/app/users.html', roles: ['admin'] },
+  { key: 'activity', label: 'Log aktivitas', href: '/app/activity.html', roles: ['admin'] },
+  { key: 'account', label: 'Akun & kata sandi', href: '/app/account.html', roles: ALL },
+  { key: 'portal', label: 'Portal publik ↗', href: '/katalog.html', roles: ALL },
 ];
 
 export const DEMO_NOTICE = 'Demo portofolio independen — bukan sistem resmi pemerintah. Seluruh data bersifat sintetis.';
 
 /**
- * Renders the authenticated app shell (banner, sidebar, top bar) and returns the signed-in user.
+ * Renders the authenticated app shell (banner, masthead, task tabs) and returns the signed-in user.
  * Pages pass the roles allowed to view them; others are sent to the dashboard (the API enforces this too).
  */
 export async function mountApp(activeKey: string, allowed: Role[] = ['admin', 'walidata', 'produsen']): Promise<{ user: CurrentUser; content: HTMLElement }> {
@@ -55,67 +54,29 @@ export async function mountApp(activeKey: string, allowed: Role[] = ['admin', 'w
   // Keep page-level siblings such as modal dialogs; they are re-attached after the shell is rendered.
   const keep = [...document.body.children].filter((el) => el.tagName !== 'SCRIPT');
   const items = NAV.filter((item) => item.roles.includes(user.role));
-  const sections = [...new Set(items.map((i) => i.section))];
 
+  // Same masthead as the public portal (one publication, two rooms); tasks sit in a tab row under it.
   setHtml(
     document.body,
     html`<a class="visually-hidden-focusable btn btn-light position-absolute m-2" href="#main">Lewati ke konten</a>
-    <div class="demo-banner" role="note"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>${DEMO_NOTICE}</div>
-    <div class="app-shell">
-      <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
-        <a class="brand" href="/app/dashboard.html"><img src="/brand/icon.svg" class="brand-icon" width="38" height="38" alt="" />
-          <span><span class="brand-name d-block">SatuData Daerah</span><span class="brand-sub">Ruang Kerja Data</span></span></a>
-        <nav>
-          ${sections.map(
-            (section) => html`<div class="nav-section">${section}</div>
-              ${items
-                .filter((i) => i.section === section)
-                .map(
-                  (i) => html`<a class="nav-link ${i.key === activeKey ? 'active' : ''}" href="${i.href}" ${i.key === activeKey ? raw('aria-current="page"') : ''}>
-                    <i class="bi bi-${i.icon}" aria-hidden="true"></i>${i.label}</a>`,
-                )}`,
-          )}
-        </nav>
-        <div class="sidebar-footer">Portofolio · data sintetis<br />v0.1</div>
-      </aside>
-      <div class="main">
-        <header class="topbar">
-          <button class="btn btn-light d-lg-none" id="menu-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Buka menu"><i class="bi bi-list fs-5"></i></button>
-          <div class="ms-auto d-flex align-items-center gap-2">
-            <div class="text-end d-none d-sm-block lh-sm">
-              <div class="fw-semibold small">${user.name}</div>
-              <div class="text-muted" style="font-size:.75rem">${ROLE_LABELS[user.role]}</div>
-            </div>
-            <span class="avatar" aria-hidden="true">${initials(user.name)}</span>
-            <button class="btn btn-outline-secondary btn-sm ms-1" id="logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i><span class="d-none d-md-inline ms-1">Keluar</span></button>
-          </div>
-        </header>
-        <main class="content" id="main" tabindex="-1"></main>
+    <div class="demo-banner" role="note">${DEMO_NOTICE}</div>
+    <header class="masthead"><div class="container">
+      <a class="logo" href="/app/dashboard.html" aria-label="Ruang kerja SatuData Daerah — dasbor"><img src="/brand/logo.svg" alt="SatuData Daerah" width="180" height="36" /></a>
+      <span class="kicker d-none d-md-inline">Ruang kerja data</span>
+      <div class="workspace-user">
+        <span class="text-end lh-sm d-none d-sm-block"><span class="fw-semibold d-block">${user.name}</span><span class="text-muted">${ROLE_LABELS[user.role]}</span></span>
+        <button class="btn btn-light btn-sm" id="logout">Keluar</button>
       </div>
-    </div>`,
+    </div></header>
+    <nav class="workspace-nav" aria-label="Navigasi ruang kerja"><div class="container">
+      ${items.map((i) => html`<a class="${i.key === activeKey ? 'active' : ''}" href="${i.href}" ${i.key === activeKey ? raw('aria-current="page"') : ''}>${i.label}</a>`)}
+    </div></nav>
+    <main class="container workspace-main" id="main" tabindex="-1"></main>`,
   );
   const main = $('#main')!;
   main.append(pageContent);
   pageContent.hidden = false;
   document.body.append(...keep);
-
-  // Mobile drawer
-  const sidebar = $('#sidebar')!;
-  const toggle = $<HTMLButtonElement>('#menu-toggle')!;
-  const close = () => {
-    sidebar.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
-    $('.sidebar-backdrop')?.remove();
-  };
-  toggle.addEventListener('click', () => {
-    sidebar.classList.add('open');
-    toggle.setAttribute('aria-expanded', 'true');
-    const backdrop = document.createElement('div');
-    backdrop.className = 'sidebar-backdrop';
-    backdrop.addEventListener('click', close);
-    document.body.append(backdrop);
-  });
-  document.addEventListener('keydown', (e) => e.key === 'Escape' && close());
 
   $('#logout')!.addEventListener('click', async () => {
     if (!(await confirmDialog({ title: 'Keluar', message: 'Akhiri sesi Anda sekarang?', confirmText: 'Keluar', danger: false }))) return;
@@ -140,31 +101,35 @@ export function flashNext(message: string) {
   sessionStorage.setItem('flash', message);
 }
 
-/** Header + footer for the public pages (landing, report form, tracking, statistics, login, registration). */
+/** Masthead + footer for the public pages (home, catalogue, dataset, API reference, sign-in). API sits in the footer, not the main nav. */
 export function mountPublic(activeKey: string) {
   const page = $('#page')!;
   page.remove();
   const keep = [...document.body.children].filter((el) => el.tagName !== 'SCRIPT');
   const links = [
-    ['katalog', '/katalog.html', 'Katalog Data'],
-    ['api', '/api.html', 'API'],
-    ['masuk', '/masuk.html', 'Masuk'],
+    ['katalog', '/katalog.html', 'Katalog data'],
+    ['topik', '/#topik', 'Topik'],
   ];
+  const year = new Date().getFullYear();
   setHtml(
     document.body,
     html`<a class="visually-hidden-focusable btn btn-light position-absolute m-2" href="#main">Lewati ke konten</a>
-    <div class="demo-banner" role="note"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>${DEMO_NOTICE}</div>
-    <header class="site-header"><div class="container">
-      <a class="logo" href="/" aria-label="SatuData Daerah — beranda"><img src="/brand/logo.svg" alt="SatuData Daerah" width="200" height="40" /></a>
-      <nav class="site-nav" aria-label="Navigasi publik">
+    <div class="demo-banner" role="note">${DEMO_NOTICE}</div>
+    <header class="masthead"><div class="container">
+      <a class="logo" href="/" aria-label="SatuData Daerah — beranda"><img src="/brand/logo.svg" alt="SatuData Daerah" width="180" height="36" /></a>
+      <nav aria-label="Navigasi publik">
         ${links.map(([key, href, label]) => html`<a href="${href}" class="${key === activeKey ? 'active' : ''}" ${key === activeKey ? raw('aria-current="page"') : ''}>${label}</a>`)}
+        <a href="/masuk.html" class="signin ${activeKey === 'masuk' ? 'active' : ''}" id="signin-link">Masuk</a>
       </nav>
     </div></header>
     <main id="main" tabindex="-1"></main>
-    <footer class="site-footer"><div class="container d-flex flex-wrap justify-content-between gap-2">
-      <span>SatuData Daerah · proyek portofolio independen · data sintetis untuk "Kabupaten Contoh"</span>
-      <span>Tidak terhubung dengan portal Satu Data Indonesia atau instansi pemerintah mana pun.</span>
-    </div></footer>`,
+    <footer class="site-footer"><div class="container"><div class="row g-4">
+      <div class="col-md-5"><img src="/brand/logo.svg" alt="SatuData Daerah" width="160" height="32" class="mb-2" />
+        <p class="mb-0">Proyek portofolio independen. Semua dataset adalah data sintetis untuk wilayah fiktif "Kabupaten Contoh".
+        Tidak terhubung dengan portal Satu Data Indonesia atau instansi pemerintah mana pun.</p></div>
+      <div class="col-6 col-md-3"><h2>Data</h2><ul><li><a href="/katalog.html">Katalog data</a></li><li><a href="/katalog.html?sort=popular">Paling banyak diunduh</a></li><li><a href="/#topik">Indeks topik</a></li></ul></div>
+      <div class="col-6 col-md-4"><h2>Untuk pengembang</h2><ul><li><a href="/api.html">API data terbuka</a></li><li><a href="/api/v1/datasets" class="mono">/api/v1/datasets</a></li><li><a href="/masuk.html">Ruang kerja produsen data</a></li></ul></div>
+    </div><p class="small text-muted mt-4 mb-0">© ${year} · demo portofolio · data sintetis</p></div></footer>`,
   );
   $('#main')!.append(page);
   page.hidden = false;
@@ -172,10 +137,10 @@ export function mountPublic(activeKey: string) {
   // Show "Dasbor" instead of "Masuk" when already signed in.
   api<{ user: CurrentUser }>('/auth/me', { redirectOn401: false })
     .then(() => {
-      const login = document.querySelector<HTMLAnchorElement>('.site-nav a[href="/masuk.html"]');
+      const login = document.querySelector<HTMLAnchorElement>('#signin-link');
       if (login) {
         login.href = '/app/dashboard.html';
-        login.textContent = 'Dasbor';
+        login.textContent = 'Ruang kerja';
       }
     })
     .catch(() => undefined);

@@ -152,7 +152,7 @@ publicApi.get('/stats', async (c) => {
       .first<Record<string, number>>(),
     db.prepare('SELECT COALESCE(SUM(v.row_count), 0) AS n FROM datasets d JOIN dataset_versions v ON v.id = d.published_version_id').first<number>('n'),
     db.prepare(`SELECT d.slug, d.title, o.acronym AS organization_acronym, d.published_at ${FROM} ORDER BY d.published_at DESC LIMIT 5`).all(),
-    db.prepare(`SELECT d.slug, d.title, d.download_count ${FROM} ORDER BY d.download_count DESC LIMIT 5`).all(),
+    db.prepare(`SELECT d.slug, d.title, o.acronym AS organization_acronym, d.download_count ${FROM} ORDER BY d.download_count DESC LIMIT 5`).all(),
   ]);
   return c.json({
     totals: {

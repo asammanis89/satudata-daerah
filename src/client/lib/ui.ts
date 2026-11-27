@@ -4,8 +4,9 @@ import type { Cell, ColumnInfo, Issue } from '../../shared/table';
 import { formatDate, html, raw } from './dom';
 
 Chart.register(BarController, BarElement, CategoryScale, LinearScale, LineController, LineElement, PointElement, Tooltip, Legend, Filler);
-Chart.defaults.font.family = "'Plus Jakarta Sans', system-ui, sans-serif";
-Chart.defaults.color = '#5b6678';
+Chart.defaults.font.family = "'IBM Plex Sans', system-ui, sans-serif";
+Chart.defaults.color = '#5a6474';
+Chart.defaults.borderColor = '#e7e3d8';
 
 export const statusBadge = (s: string) => html`<span class="badge badge-status badge-${s}">${DATASET_STATUS_LABELS[s as DatasetStatus] ?? s}</span>`;
 const VERSION_LABELS: Record<string, string> = { pending: 'Menunggu', published: 'Terbit', superseded: 'Versi lama', rejected: 'Diganti / ditolak' };
@@ -15,26 +16,27 @@ const TYPE_LABELS: Record<string, string> = { integer: 'bilangan bulat', decimal
 export const typeBadge = (t: string) => html`<span class="type-badge" title="${TYPE_LABELS[t] ?? t}">${t}</span>`;
 export const number = (n: unknown) => (typeof n === 'number' ? n.toLocaleString('id-ID') : n === null || n === undefined ? '—' : String(n));
 
-export function statCard(icon: string, tone: string, value: unknown, label: string, col = 'col-6 col-xl-3') {
+/** Workspace figure: mono number under a rule. `icon`/`tone` are kept for call-site compatibility but not drawn. */
+export function statCard(_icon: string, _tone: string, value: unknown, label: string, col = 'col-6 col-xl-3') {
   return html`<div class="${col}"><div class="card stat-card h-100">
-    <div class="stat-icon ${tone}"><i class="bi bi-${icon}" aria-hidden="true"></i></div>
-    <div><div class="stat-value">${value ?? '—'}</div><div class="stat-label">${label}</div></div></div></div>`;
+    <div class="stat-value">${value ?? '—'}</div><div class="stat-label">${label}</div></div></div>`;
 }
 
 export function qualityBar(q: number) {
   return html`<div class="d-flex align-items-center gap-2"><div class="quality-bar flex-grow-1" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${q}" aria-label="Skor kualitas"><span style="width:${q}%"></span></div><span class="small fw-semibold">${q}</span></div>`;
 }
 
-export function datasetCard(d: any) {
-  return html`<div class="col-md-6"><div class="card dataset-card h-100 position-relative"><div class="card-body">
-    <div class="d-flex gap-2 mb-2 small"><span class="badge badge-role"><i class="bi bi-${d.topic_icon} me-1" aria-hidden="true"></i>${d.topic_name}</span><span class="text-muted">${d.organization_acronym}</span></div>
-    <h3 class="h6 card-title"><a href="/data.html?slug=${d.slug}">${d.title}</a></h3>
-    <p class="small text-muted mb-2">${String(d.description).slice(0, 140)}${String(d.description).length > 140 ? '…' : ''}</p>
-    <div class="d-flex flex-wrap gap-3 small text-muted">
-      <span><i class="bi bi-table me-1" aria-hidden="true"></i>${number(Number(d.row_count))} baris</span>
-      <span><i class="bi bi-calendar3 me-1" aria-hidden="true"></i>${d.temporal_start === d.temporal_end ? d.temporal_start : `${d.temporal_start}–${d.temporal_end}`}</span>
-      <span><i class="bi bi-download me-1" aria-hidden="true"></i>${number(Number(d.download_count))}</span>
-    </div></div></div></div>`;
+const period = (d: any) => (d.temporal_start === d.temporal_end ? String(d.temporal_start) : `${d.temporal_start}–${d.temporal_end}`);
+
+/** One catalogue entry, rendered as a row of the register (a ruled list, not a card grid). */
+export function datasetRow(d: any) {
+  const desc = String(d.description);
+  return html`<li>
+    <div class="kicker mb-1">${d.topic_name} · ${d.organization_acronym}</div>
+    <h3><a href="/data.html?slug=${d.slug}">${d.title}</a></h3>
+    <p>${desc.slice(0, 180)}${desc.length > 180 ? '…' : ''}</p>
+    <div class="meta"><span>${number(Number(d.row_count))} baris</span><span>${period(d)}</span><span>${number(Number(d.download_count))} unduhan</span></div>
+  </li>`;
 }
 
 export function columnsTable(columns: ColumnInfo[]) {
@@ -77,7 +79,7 @@ export async function drawAggregate(canvas: HTMLCanvasElement, rows: Cell[][], x
   chart?.destroy();
   chart = new Chart(canvas, {
     type,
-    data: { labels, datasets: [{ label, data: values, backgroundColor: type === 'bar' ? '#4338ca' : 'rgba(67,56,202,.12)', borderColor: '#4338ca', fill: type === 'line', tension: 0.3, borderRadius: 6, maxBarThickness: 40 }] },
+    data: { labels, datasets: [{ label, data: values, backgroundColor: type === 'bar' ? '#1e40af' : 'rgba(30,64,175,.08)', borderColor: '#1e40af', fill: type === 'line', tension: 0, borderRadius: 0, pointRadius: 3, maxBarThickness: 40 }] },
     options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } },
   });
   return labels.map((l, i) => ({ label: l, value: values[i]! }));

@@ -15,7 +15,7 @@ let d: any;
 try {
   d = (await api(`/v1/datasets/${encodeURIComponent(slug)}`, { query: { view: 1 } })).data;
 } catch (error) {
-  setHtml(box, html`<div class="card">${emptyState('database-x', (error as Error).message)}</div>`);
+  setHtml(box, emptyState('database-x', (error as Error).message));
   throw error;
 }
 const columns: ColumnInfo[] = d.columns;
@@ -23,18 +23,23 @@ document.title = `${d.title} · SatuData Daerah`;
 $('#crumb')!.textContent = d.title;
 const origin = location.origin;
 
+const period = d.temporal_start === d.temporal_end ? String(d.temporal_start) : `${d.temporal_start}–${d.temporal_end}`;
 setHtml(
   box,
-  html`<div class="row g-4">
+  html`<header class="doc-head">
+      <div class="kicker">${d.topic_name} · ${d.organization_name}</div>
+      <h1>${d.title}</h1>
+      <p style="white-space: pre-wrap">${d.description}</p>
+    </header>
+    <div class="row g-4 gx-lg-5">
     <div class="col-lg-8">
-      <div class="mb-3"><span class="badge badge-role"><i class="bi bi-${d.topic_icon} me-1" aria-hidden="true"></i>${d.topic_name}</span> <span class="text-muted small ms-1">${d.organization_name}</span></div>
-      <h1 class="h3">${d.title}</h1>
-      <p class="text-muted" style="white-space: pre-wrap">${d.description}</p>
+      <section class="mb-5" aria-labelledby="preview-title">
+        <div class="section-title"><h2 id="preview-title">Pratinjau data</h2><span class="small text-muted num">${number(Number(d.row_count))} baris · ${d.column_count} kolom</span></div>
+        <div id="preview"></div><div id="preview-pager" class="mt-2"></div>
+      </section>
 
-      <div class="card mb-4"><div class="card-header d-flex justify-content-between align-items-center"><span>Pratinjau data</span><span class="small text-muted">${number(Number(d.row_count))} baris · ${d.column_count} kolom</span></div>
-        <div id="preview"></div><div id="preview-pager"></div></div>
-
-      <div class="card mb-4"><div class="card-header">Grafik cepat</div><div class="card-body">
+      <section class="mb-5" aria-labelledby="chart-title">
+        <div class="section-title"><h2 id="chart-title">Grafik cepat</h2></div>
         <form id="chart-form" class="row g-2 align-items-end mb-3">
           <div class="col-md-3"><label class="form-label small" for="c-x">Kelompokkan menurut</label><select class="form-select form-select-sm" id="c-x"></select></div>
           <div class="col-md-3"><label class="form-label small" for="c-y">Nilai</label><select class="form-select form-select-sm" id="c-y"></select></div>
@@ -43,34 +48,44 @@ setHtml(
         </form>
         <div class="chart-box" style="height:300px"><canvas id="chart" role="img" aria-label="Grafik dataset"></canvas></div>
         <table class="visually-hidden" id="chart-table"></table>
-      </div></div>
+      </section>
 
-      <div class="card mb-4"><div class="card-header">Struktur kolom</div><div class="card-body">${columnsTable(columns)}</div></div>
+      <section aria-labelledby="cols-title"><div class="section-title"><h2 id="cols-title">Struktur kolom</h2></div>${columnsTable(columns)}</section>
     </div>
 
     <aside class="col-lg-4">
-      <div class="card mb-3"><div class="card-header">Unduh</div><div class="card-body d-grid gap-2">
-        <a class="btn btn-primary" href="/api/v1/datasets/${d.slug}/download?format=csv"><i class="bi bi-filetype-csv me-2" aria-hidden="true"></i>CSV</a>
-        <button class="btn btn-outline-primary" id="dl-xlsx"><i class="bi bi-file-earmark-excel me-2" aria-hidden="true"></i>Excel (XLSX)</button>
-        <a class="btn btn-outline-primary" href="/api/v1/datasets/${d.slug}/download?format=json"><i class="bi bi-filetype-json me-2" aria-hidden="true"></i>JSON</a>
-        <div class="small text-muted">Lisensi: ${LICENSE_LABELS[d.license as keyof typeof LICENSE_LABELS] ?? d.license}. Cantumkan sumber saat menggunakan data.</div>
-      </div></div>
-      <div class="card mb-3"><div class="card-header">Metadata</div><div class="card-body"><dl class="mb-0 small">
+      <div class="panel">
+        <div class="kicker mb-2">Unduh</div>
+        <div class="download-list">
+          <a class="btn btn-primary" href="/api/v1/datasets/${d.slug}/download?format=csv">CSV <span class="fmt">UTF-8</span></a>
+          <button class="btn btn-outline-primary" id="dl-xlsx">Excel <span class="fmt">XLSX</span></button>
+          <a class="btn btn-outline-primary" href="/api/v1/datasets/${d.slug}/download?format=json">JSON <span class="fmt">array</span></a>
+        </div>
+        <p class="small text-muted mt-2 mb-0">Lisensi: ${LICENSE_LABELS[d.license as keyof typeof LICENSE_LABELS] ?? d.license}. Cantumkan sumber saat menggunakan data.</p>
+      </div>
+      <div class="panel">
+        <div class="kicker mb-2">Metadata</div>
+        <table class="meta-table"><tbody>
         ${[
-          ['Produsen', d.organization_name], ['Topik', d.topic_name], ['Cakupan waktu', d.temporal_start === d.temporal_end ? d.temporal_start : `${d.temporal_start}–${d.temporal_end}`],
+          ['Produsen', d.organization_name], ['Topik', d.topic_name], ['Cakupan waktu', period],
           ['Cakupan wilayah', d.spatial_coverage], ['Satuan', d.unit ?? '—'], ['Frekuensi', frequencyLabel(d.frequency)], ['Sumber', d.source],
           ['Versi', `v${d.version_no}`], ['Terbit', dateText(d.published_at)], ['Kata kunci', d.keywords], ['Dilihat / diunduh', `${number(Number(d.view_count))} / ${number(Number(d.download_count))}`],
-        ].map(([k, v]) => html`<dt class="text-muted fw-normal">${k}</dt><dd class="mb-2">${v}</dd>`)}
-        <dt class="text-muted fw-normal">Skor kualitas data</dt><dd>${qualityBar(Number(d.quality))}</dd>
-        ${d.methodology ? html`<dt class="text-muted fw-normal">Metodologi</dt><dd>${d.methodology}</dd>` : ''}
-      </dl></div></div>
-      <div class="card mb-3"><div class="card-header">Akses lewat API</div><div class="card-body">
+        ].map(([k, v]) => html`<tr><th scope="row">${k}</th><td>${v}</td></tr>`)}
+        <tr><th scope="row">Skor kualitas</th><td>${qualityBar(Number(d.quality))}</td></tr>
+        ${d.methodology ? html`<tr><th scope="row">Metodologi</th><td>${d.methodology}</td></tr>` : ''}
+        </tbody></table>
+      </div>
+      <div class="panel">
+        <div class="kicker mb-2">Akses lewat API</div>
         <pre class="code-block mb-2"><code>GET ${origin}/api/v1/datasets/${d.slug}/data?limit=100&amp;offset=0</code></pre>
-        <a class="small" href="/api.html">Dokumentasi API →</a>
-      </div></div>
-      <div class="card"><div class="card-header">Riwayat versi</div><ul class="list-group list-group-flush">
-        ${d.versions.map((v: any) => html`<li class="list-group-item small d-flex justify-content-between"><span>v${v.version_no} · ${number(Number(v.row_count))} baris</span><span class="text-muted">${dateText(v.published_at)}${v.status === 'published' ? ' · aktif' : ''}</span></li>`)}
-      </ul></div>
+        <a class="small" href="/api.html">Dokumentasi API</a>
+      </div>
+      <div class="panel">
+        <div class="kicker mb-2">Riwayat versi</div>
+        <ul class="ruled-list">
+        ${d.versions.map((v: any) => html`<li class="d-flex justify-content-between small"><span class="num">v${v.version_no} · ${number(Number(v.row_count))} baris</span><span class="text-muted">${dateText(v.published_at)}${v.status === 'published' ? ' · aktif' : ''}</span></li>`)}
+        </ul>
+      </div>
     </aside>
   </div>`,
 );

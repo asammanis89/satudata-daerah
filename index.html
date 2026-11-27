@@ -10,27 +10,28 @@
   </head>
   <body>
     <div id="page" hidden>
-      <section class="hero"><div class="container">
-        <span class="badge rounded-pill text-bg-light mb-3">Demo portofolio · data sintetis</span>
-        <h1 class="mb-3">Data daerah yang terbuka, rapi, dan siap dipakai.</h1>
-        <p class="lead mb-4">Temukan dataset sektoral "Kabupaten Contoh", lihat pratinjau dan grafik, unduh dalam CSV, Excel, atau JSON, atau akses lewat API.</p>
-        <form class="hero-search" action="/katalog.html" role="search">
-          <div class="input-group input-group-lg">
-            <label class="visually-hidden" for="hero-q">Cari dataset</label>
-            <input class="form-control" id="hero-q" name="q" placeholder="Cari dataset, mis. penduduk, sampah, sekolah" maxlength="100" />
-            <button class="btn btn-accent" type="submit"><i class="bi bi-search me-1" aria-hidden="true"></i>Cari</button>
-          </div>
+      <section class="lede"><div class="container">
+        <div class="kicker">Portal data terbuka · Kabupaten Contoh (fiktif)</div>
+        <h1>Statistik sektoral, diverifikasi sebelum terbit.</h1>
+        <p class="mb-4">Setiap dataset diperiksa walidata, punya metadata lengkap, dan bisa diunduh sebagai CSV, Excel, atau JSON. Semua angka di sini sintetis.</p>
+        <form class="search-bar" action="/katalog.html" role="search">
+          <label class="visually-hidden" for="hero-q">Cari dataset</label>
+          <input id="hero-q" name="q" type="search" placeholder="Cari judul atau kata kunci" maxlength="100" />
+          <button class="btn btn-ink" type="submit">Cari</button>
         </form>
+        <div class="search-hints" id="search-hints"></div>
       </div></section>
-      <div class="container hero-stats"><div class="row g-3" id="home-stats"></div></div>
-      <section class="container py-5">
-        <div class="d-flex justify-content-between align-items-end mb-3"><h2 class="h4 mb-0">Jelajahi menurut topik</h2><a href="/katalog.html">Semua dataset →</a></div>
-        <div class="row g-3" id="home-topics"><div class="state-box"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Memuat…</span></div></div></div>
-      </section>
-      <section class="container pb-5"><div class="row g-4">
-        <div class="col-lg-6"><div class="card h-100"><div class="card-header">Baru terbit</div><ul class="list-group list-group-flush" id="home-recent"></ul></div></div>
-        <div class="col-lg-6"><div class="card h-100"><div class="card-header">Paling banyak diunduh</div><ul class="list-group list-group-flush" id="home-popular"></ul></div></div>
-      </div></section>
+      <div class="container"><div class="figures" id="home-stats" aria-label="Ringkasan katalog"></div></div>
+      <div class="container py-5"><div class="row g-4 gx-lg-5">
+        <section class="col-lg-7" id="topik" aria-labelledby="topik-title">
+          <div class="section-title"><h2 id="topik-title">Indeks topik</h2><a href="/katalog.html">Seluruh katalog</a></div>
+          <ul class="index-list" id="home-topics"><div class="state-box"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Memuat…</span></div></div></ul>
+        </section>
+        <div class="col-lg-5">
+          <section aria-labelledby="recent-title" class="mb-5"><div class="section-title"><h2 id="recent-title">Baru terbit</h2></div><ul class="ruled-list" id="home-recent"></ul></section>
+          <section aria-labelledby="popular-title"><div class="section-title"><h2 id="popular-title">Paling banyak diunduh</h2><a href="/katalog.html?sort=popular">Lihat urutan</a></div><ul class="ruled-list" id="home-popular"></ul></section>
+        </div>
+      </div></div>
     </div>
     <script type="module" src="/src/client/pages/home.ts"></script>
   </body>

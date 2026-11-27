@@ -2,7 +2,7 @@ import '../styles/app.css';
 import { api } from '../lib/api';
 import { $, emptyState, html, options, pagination, setHtml } from '../lib/dom';
 import { mountPublic } from '../lib/layout';
-import { datasetCard } from '../lib/ui';
+import { datasetRow } from '../lib/ui';
 
 mountPublic('katalog');
 const form = $<HTMLFormElement>('#filters')!;
@@ -31,11 +31,14 @@ async function load() {
   try {
     const r = await api('/v1/datasets', { query: { ...current(), per_page: 12 } });
     if (id !== req) return;
-    $('#catalog-count')!.textContent = `${r.meta.total} dataset ditemukan.`;
-    setHtml(results, r.data.length ? html`${r.data.map(datasetCard)}` : html`<div class="col-12"><div class="card">${emptyState('search', 'Tidak ada dataset yang cocok.', 'Coba kata kunci lain atau hapus filter.')}</div></div>`);
+    const from = r.meta.total ? (r.meta.page - 1) * r.meta.per_page + 1 : 0;
+    const to = Math.min(r.meta.total, r.meta.page * r.meta.per_page);
+    $('#catalog-count')!.textContent = `${r.meta.total} dataset terverifikasi walidata. Klik judul untuk pratinjau, grafik, dan unduhan.`;
+    $('#result-range')!.textContent = r.meta.total ? `${from}–${to} dari ${r.meta.total}` : '0 hasil';
+    setHtml(results, r.data.length ? html`${r.data.map(datasetRow)}` : html`<li>${emptyState('search', 'Tidak ada dataset yang cocok.', 'Coba kata kunci lain atau hapus filter.')}</li>`);
     pager.append(pagination(r.meta, (p) => push({ ...current(), page: String(p) })));
   } catch (error) {
-    setHtml(results, html`<div class="col-12"><div class="card">${emptyState('exclamation-triangle', 'Gagal memuat katalog.', (error as Error).message)}</div></div>`);
+    setHtml(results, html`<li>${emptyState('exclamation-triangle', 'Gagal memuat katalog.', (error as Error).message)}</li>`);
   }
 }
 
@@ -46,6 +49,8 @@ form.addEventListener('input', (e) => {
   if ((e.target as HTMLInputElement).name === 'q') t = window.setTimeout(apply, 350);
   else apply();
 });
+// The sort select lives in the result toolbar (form="filters"); its events do not bubble to the form.
+$('#f-sort')!.addEventListener('change', () => form.dispatchEvent(new Event('input')));
 form.addEventListener('submit', (e) => e.preventDefault());
 form.addEventListener('reset', () => setTimeout(() => push({}), 0));
 fill();

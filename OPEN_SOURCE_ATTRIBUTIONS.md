@@ -11,7 +11,7 @@ Versions from `package-lock.json` (2026-11-27). Used as dependencies under their
 | chart.js | 4.6.2 | MIT | Charts |
 | read-excel-file | 9.3.20 | MIT | Reading XLSX uploads in the browser |
 | write-excel-file | 4.1.1 | MIT | XLSX downloads in the browser |
-| @fontsource/plus-jakarta-sans | 5.3.0 | OFL-1.1 | Typeface |
+| @fontsource/newsreader, ibm-plex-sans, ibm-plex-mono | 5.3.0 / 5.3.0 / 5.3.0 | OFL-1.1 | Typefaces (headings, body, figures) |
 
 ## Development / test
 vite 8.4.0 (MIT), typescript 7.0.2 (Apache-2.0), esbuild 0.28.2 (MIT), vitest 5.1.2 (MIT), tsx 4.23.15 (MIT),
