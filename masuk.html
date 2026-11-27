@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="SatuData Daerah — demo portal data terbuka (proyek portofolio independen, data sintetis)." />
+    <meta name="robots" content="noindex" />
+    <title>Masuk · SatuData Daerah</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="page" hidden>
+      <div class="container py-5" style="max-width: 980px"><div class="row g-4 align-items-start">
+        <div class="col-lg-6">
+          <h1 class="h3 mb-1">Masuk ruang kerja data</h1>
+          <p class="text-muted mb-4">Untuk produsen data, walidata, dan administrator. Portal dan API publik tidak memerlukan akun.</p>
+          <div id="login-alert" class="alert d-none" role="alert"></div>
+          <form id="login-form" class="card" novalidate><div class="card-body">
+            <div class="mb-3"><label for="email" class="form-label">Email</label><input type="email" class="form-control form-control-lg" id="email" name="email" autocomplete="username" required maxlength="150" /></div>
+            <div class="mb-3"><label for="password" class="form-label">Kata sandi</label>
+              <div class="input-group"><input type="password" class="form-control form-control-lg" id="password" name="password" autocomplete="current-password" required maxlength="200" />
+              <button class="btn btn-outline-secondary" type="button" id="toggle-password" aria-label="Tampilkan kata sandi"><i class="bi bi-eye" aria-hidden="true"></i></button></div></div>
+            <button type="submit" class="btn btn-primary btn-lg w-100" id="login-submit">Masuk</button>
+          </div></form>
+        </div>
+        <div class="col-lg-6">
+          <div class="small fw-semibold text-muted mb-2">Akun demo (kata sandi: <code>Demo12345</code>)</div>
+          <div class="d-grid gap-2">
+            <button type="button" class="btn btn-light border demo-account" data-email="produsen@satudata-demo.test"><span class="fw-semibold d-block">Produsen Data (Dinkes)</span><span class="small text-muted">produsen@satudata-demo.test — kelola &amp; unggah dataset kesehatan</span></button>
+            <button type="button" class="btn btn-light border demo-account" data-email="walidata@satudata-demo.test"><span class="fw-semibold d-block">Walidata</span><span class="small text-muted">walidata@satudata-demo.test — verifikasi &amp; terbitkan</span></button>
+            <button type="button" class="btn btn-light border demo-account" data-email="admin@satudata-demo.test"><span class="fw-semibold d-block">Administrator</span><span class="small text-muted">admin@satudata-demo.test — semua fitur, topik, produsen, akun, log</span></button>
+          </div>
+        </div>
+      </div></div>
+    </div>
+    <script type="module" src="/src/client/pages/login.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="SatuData Daerah — demo portal data terbuka (proyek portofolio independen, data sintetis)." />
+    <meta name="robots" content="noindex" />
+    <title>Katalog Data · SatuData Daerah</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="page" hidden>
+      <div class="container py-4">
+        <div class="page-header"><div><h1>Katalog Data</h1><p class="lead-sm" id="catalog-count">Dataset yang telah diverifikasi walidata.</p></div></div>
+        <div class="row g-4">
+          <aside class="col-lg-3">
+            <form id="filters" class="card" role="search"><div class="card-body">
+              <div class="mb-3"><label class="form-label small" for="f-q">Kata kunci</label><input type="search" class="form-control" id="f-q" name="q" maxlength="100" /></div>
+              <div class="mb-3"><label class="form-label small" for="f-topic">Topik</label><select class="form-select" id="f-topic" name="topic"></select></div>
+              <div class="mb-3"><label class="form-label small" for="f-org">Produsen data</label><select class="form-select" id="f-org" name="organization"></select></div>
+              <div class="mb-3"><label class="form-label small" for="f-sort">Urutkan</label><select class="form-select" id="f-sort" name="sort">
+                <option value="newest">Terbaru</option><option value="popular">Terpopuler</option><option value="title">Judul A–Z</option></select></div>
+              <button type="reset" class="btn btn-light w-100">Reset filter</button>
+            </div></form>
+          </aside>
+          <div class="col-lg-9"><div class="row g-3" id="results"><div class="state-box"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Memuat…</span></div></div></div><div id="pager" class="mt-3"></div></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/client/pages/catalog.ts"></script>
+  </body>
+</html>

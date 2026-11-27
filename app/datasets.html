@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="SatuData Daerah — demo portal data terbuka (proyek portofolio independen, data sintetis)." />
+    <meta name="robots" content="noindex" />
+    <title>Kelola Dataset · SatuData Daerah</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="page" hidden>
+      <div class="page-header"><div><h1>Kelola Dataset</h1><p class="lead-sm" id="list-sub">Dataset dan status verifikasinya.</p></div>
+        <a class="btn btn-primary" id="new-dataset" href="/app/dataset-form.html"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Dataset Baru</a></div>
+      <div class="card mb-3"><div class="card-body"><form id="filters" class="row g-2 align-items-end" role="search">
+        <div class="col-md-6"><label class="form-label small" for="f-q">Cari judul / kata kunci</label><input type="search" class="form-control" id="f-q" name="q" maxlength="100" /></div>
+        <div class="col-md-4"><label class="form-label small" for="f-status">Status</label><select class="form-select" id="f-status" name="status"></select></div>
+      </form></div></div>
+      <div class="card"><div class="table-responsive"><table class="table table-hover table-stack">
+        <thead><tr><th>Dataset</th><th>Produsen</th><th>Status</th><th>Versi</th><th>Unduhan</th><th>Diperbarui</th></tr></thead>
+        <tbody id="rows"></tbody></table></div><div id="empty"></div><div id="pager"></div></div>
+    </div>
+    <script type="module" src="/src/client/pages/datasets.ts"></script>
+  </body>
+</html>

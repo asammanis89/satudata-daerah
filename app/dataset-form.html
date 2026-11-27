@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="SatuData Daerah — demo portal data terbuka (proyek portofolio independen, data sintetis)." />
+    <meta name="robots" content="noindex" />
+    <title>Metadata Dataset · SatuData Daerah</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="page" hidden>
+      <nav aria-label="breadcrumb"><ol class="breadcrumb small"><li class="breadcrumb-item"><a href="/app/datasets.html">Kelola Dataset</a></li><li class="breadcrumb-item active" aria-current="page" id="crumb">Baru</li></ol></nav>
+      <div class="page-header"><div><h1 id="form-title">Dataset Baru</h1><p class="lead-sm">Metadata mengikuti elemen umum katalog data (judul, deskripsi, topik, produsen, kata kunci, lisensi, cakupan waktu &amp; wilayah).</p></div></div>
+      <form id="dataset-form" class="card" novalidate><div class="card-body"><div class="row g-3">
+        <div class="col-12"><label class="form-label" for="title">Judul *</label><input class="form-control" id="title" name="title" required minlength="8" maxlength="200" /></div>
+        <div class="col-12"><label class="form-label" for="description">Deskripsi *</label><textarea class="form-control" id="description" name="description" rows="4" required minlength="30" maxlength="3000"></textarea></div>
+        <div class="col-md-6"><label class="form-label" for="topic_id">Topik *</label><select class="form-select" id="topic_id" name="topic_id" required></select></div>
+        <div class="col-md-6" id="org-field"><label class="form-label" for="organization_id">Produsen data *</label><select class="form-select" id="organization_id" name="organization_id"></select></div>
+        <div class="col-md-6"><label class="form-label" for="keywords">Kata kunci * <span class="text-muted small">(pisahkan dengan koma)</span></label><input class="form-control" id="keywords" name="keywords" maxlength="300" required /></div>
+        <div class="col-md-6"><label class="form-label" for="license">Lisensi *</label><select class="form-select" id="license" name="license"></select></div>
+        <div class="col-md-4"><label class="form-label" for="frequency">Frekuensi pembaruan *</label><select class="form-select" id="frequency" name="frequency"></select></div>
+        <div class="col-md-4"><label class="form-label" for="temporal_start">Tahun awal *</label><input type="number" class="form-control" id="temporal_start" name="temporal_start" min="1900" max="2100" required /></div>
+        <div class="col-md-4"><label class="form-label" for="temporal_end">Tahun akhir *</label><input type="number" class="form-control" id="temporal_end" name="temporal_end" min="1900" max="2100" required /></div>
+        <div class="col-md-6"><label class="form-label" for="spatial_coverage">Cakupan wilayah *</label><input class="form-control" id="spatial_coverage" name="spatial_coverage" maxlength="150" required value="Kabupaten Contoh (fiktif)" /></div>
+        <div class="col-md-6"><label class="form-label" for="unit">Satuan</label><input class="form-control" id="unit" name="unit" maxlength="100" placeholder="mis. jiwa, persen, ton" /></div>
+        <div class="col-12"><label class="form-label" for="source">Sumber data *</label><input class="form-control" id="source" name="source" maxlength="200" required /></div>
+        <div class="col-12"><label class="form-label" for="methodology">Metodologi / definisi operasional</label><textarea class="form-control" id="methodology" name="methodology" rows="3" maxlength="2000"></textarea></div>
+      </div></div>
+      <div class="card-footer bg-transparent d-flex justify-content-end gap-2"><a class="btn btn-light" href="/app/datasets.html" id="cancel">Batal</a><button type="submit" class="btn btn-primary" id="save">Simpan</button></div></form>
+    </div>
+    <script type="module" src="/src/client/pages/dataset-form.ts"></script>
+  </body>
+</html>
