@@ -3,6 +3,7 @@ import type { Role } from '../../shared/constants';
 import { ROLE_LABELS } from '../../shared/constants';
 import { api } from './api';
 import { startMotion } from './motion';
+import { startOverflowMenus } from './overflow';
 import { initTheme, themeToggleButton } from './theme';
 import { $, confirmDialog, html, initials, raw, setHtml, showError, toast } from './dom';
 
@@ -85,6 +86,7 @@ export async function mountApp(activeKey: string, allowed: Role[] = ['admin', 'w
   document.body.append(...keep);
   initTheme();
   startMotion();
+  startOverflowMenus();
 
   $('#logout')!.addEventListener('click', async () => {
     if (!(await confirmDialog({ title: 'Keluar', message: 'Akhiri sesi Anda sekarang?', confirmText: 'Keluar', danger: false }))) return;
@@ -147,6 +149,7 @@ export function mountPublic(activeKey: string) {
   document.body.append(...keep);
   initTheme();
   startMotion();
+  startOverflowMenus();
   // Show "Dasbor" instead of "Masuk" when already signed in.
   api<{ user: CurrentUser }>('/auth/me', { redirectOn401: false })
     .then(() => {
