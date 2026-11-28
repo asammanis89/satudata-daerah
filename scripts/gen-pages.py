@@ -29,12 +29,15 @@ def page(path, title, body, script, extra=""):
 """, encoding="utf-8")
 
 
+HERO_TITLE = "Data daerah yang sudah diperiksa walidata, tinggal unduh"
+HERO_TEXT = "Cari dataset sektoral, lihat isinya dalam tabel dan grafik, lalu unduh sebagai CSV, Excel, atau JSON. Semua angka di portal ini sintetis."
+
 page("index.html", "Beranda", f"""      <div class="container pb-4">
         <div class="row g-3 mb-3">
-          <div class="col-lg-8"><section class="banner" aria-labelledby="home-title">
+          <div class="col-lg-8"><section class="banner" aria-labelledby="home-title" data-editable-bg="banner">
             <div><span class="eyebrow"><i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>Portal Data Terbuka · Kabupaten Contoh (fiktif)</span></div>
-            <h1 id="home-title">Data daerah yang sudah diperiksa walidata, <span class="script">tinggal unduh</span></h1>
-            <p>Cari dataset sektoral, lihat isinya dalam tabel dan grafik, lalu unduh sebagai CSV, Excel, atau JSON. Semua angka di portal ini sintetis.</p>
+            <h1 id="home-title" data-editable="hero_title">Data daerah yang sudah diperiksa walidata, <span class="script">tinggal unduh</span></h1>
+            <p data-editable="hero_text">{HERO_TEXT}</p>
             <div class="d-flex flex-wrap gap-2"><a class="btn btn-light" href="/katalog.html"><i class="bi bi-grid-3x3-gap-fill me-1" aria-hidden="true"></i>Jelajahi katalog</a><a class="btn btn-outline-light" href="#topik">Lihat topik</a></div>
           </section></div>
           <div class="col-lg-4"><div class="search-card">
@@ -57,7 +60,7 @@ page("index.html", "Beranda", f"""      <div class="container pb-4">
           </div>
           <div class="col-lg-4 d-grid gap-3 align-content-start">
             <div class="side-card green"><h3><i class="bi bi-cloud-arrow-down-fill me-2" aria-hidden="true"></i>Unduh 3 format</h3><p>Setiap dataset tersedia sebagai CSV, Excel (XLSX), dan JSON, lengkap dengan metadata.</p><a class="btn btn-sm" href="/katalog.html">Mulai unduh</a></div>
-            <div class="side-card pink"><h3><i class="bi bi-code-slash me-2" aria-hidden="true"></i>Data untuk aplikasi</h3><p>Ambil data lewat API tanpa perlu kunci akses.</p><code>GET /api/v1/datasets</code><div class="mt-2"><a class="btn btn-sm" href="/api.html">Dokumentasi API</a></div></div>
+            <div class="side-card pink"><h3><i class="bi bi-question-circle-fill me-2" aria-hidden="true"></i>Baru pertama kali?</h3><p>Pilih topik, buka dataset, lalu tekan tombol <b>Unduh</b>. File bisa langsung dibuka di Excel.</p><a class="btn btn-sm" href="/katalog.html">Lihat katalog</a></div>
             <div class="side-card dark"><h3><i class="bi bi-building-fill-gear me-2" aria-hidden="true"></i>Produsen data?</h3><p>Unggah file CSV atau Excel. Sistem memeriksa isinya, lalu walidata yang menerbitkan.</p><a class="btn btn-sm" href="/masuk.html">Masuk ruang kerja</a></div>
           </div>
         </div>
@@ -183,4 +186,35 @@ def crud_page(file, title, lead, thead, add):
 
 crud_page("topics", "Topik", "Pengelompokan dataset menurut tema. Hanya administrator yang dapat mengubah.", "<th>Topik</th><th>Ikon</th><th>Dataset</th>", "Tambah Topik")
 crud_page("organizations", "Produsen Data", "Organisasi perangkat daerah (fiktif) yang menghasilkan data.", "<th>Singkatan</th><th>Nama</th><th>Dataset</th><th>Akun</th>", "Tambah Produsen")
+page("app/site.html", "Tampilan Situs", f"""      <div class="page-header"><div><h1>Tampilan Situs</h1><p class="lead-sm">Ganti foto dan teks banner di beranda portal.</p></div>
+        <div class="d-flex flex-wrap gap-2"><a class="btn btn-light" href="/"><i class="bi bi-eye me-1" aria-hidden="true"></i>Lihat hasil</a>
+        <button type="button" class="btn btn-outline-danger" id="reset-site"><i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Kembalikan ke bawaan</button></div></div>
+      <div class="alert alert-info small" role="note"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Perubahan di halaman ini hanya tersimpan di browser Anda. Pengunjung lain tetap melihat tampilan bawaan.</div>
+      <div class="row g-3">
+        <div class="col-lg-7"><div class="card h-100">
+          <div class="card-header"><i class="bi bi-image text-primary me-2" aria-hidden="true"></i>Foto banner beranda</div>
+          <div class="card-body">
+            <img class="preview-img rounded-3 mb-3" id="banner-preview" src="/img/banner.webp" alt="Pratinjau foto banner beranda" width="800" height="350" />
+            <div class="dropzone" id="banner-drop">
+              <i class="bi bi-cloud-arrow-up-fill fs-2 text-primary d-block mb-1" aria-hidden="true"></i>
+              <p class="mb-3">Seret foto ke sini, atau pilih dari perangkat Anda.</p>
+              <div class="text-start mx-auto" style="max-width: 26rem">
+                <label class="form-label fw-semibold" for="banner-file">Pilih foto banner</label>
+                <input class="form-control" type="file" id="banner-file" name="banner" accept="image/jpeg,image/png,image/webp" aria-describedby="banner-file-help banner-file-error" />
+                <div class="invalid-feedback" id="banner-file-error"></div>
+                <div class="form-text" id="banner-file-help">JPG, PNG, atau WebP, maksimal 2 MB. Foto lebar (mis. 1600 × 700 piksel) paling pas.</div>
+              </div>
+            </div>
+          </div>
+        </div></div>
+        <div class="col-lg-5"><form class="card h-100" id="text-form" novalidate>
+          <div class="card-header"><i class="bi bi-fonts text-primary me-2" aria-hidden="true"></i>Teks banner</div>
+          <div class="card-body">
+            <div class="mb-3"><label class="form-label" for="hero_title">Judul</label><input class="form-control" id="hero_title" name="hero_title" placeholder="{HERO_TITLE}" aria-describedby="text-help" /></div>
+            <div class="mb-3"><label class="form-label" for="hero_text">Keterangan</label><textarea class="form-control" id="hero_text" name="hero_text" rows="4" placeholder="{HERO_TEXT}" aria-describedby="text-help"></textarea></div>
+            <div class="form-text" id="text-help">Biarkan kosong untuk memakai teks bawaan.</div>
+          </div>
+          <div class="card-footer bg-transparent text-end"><button type="submit" class="btn btn-primary" id="text-submit">Simpan teks</button></div>
+        </form></div>
+      </div>""", "site")
 print("pages written")

@@ -29,6 +29,7 @@ const NAV: NavItem[] = [
   { key: 'organizations', label: 'Produsen Data', icon: 'building-fill', href: '/app/organizations.html', roles: ['admin', 'walidata'] },
   { key: 'users', label: 'Akun', icon: 'people-fill', href: '/app/users.html', roles: ['admin'] },
   { key: 'activity', label: 'Log Aktivitas', icon: 'clock-history', href: '/app/activity.html', roles: ['admin'] },
+  { key: 'site', label: 'Tampilan Situs', icon: 'palette-fill', href: '/app/site.html', roles: ['admin'] },
   { key: 'account', label: 'Kata Sandi', icon: 'shield-lock-fill', href: '/app/account.html', roles: ALL },
   { key: 'portal', label: 'Portal Publik', icon: 'globe2', href: '/', roles: ALL },
 ];
@@ -138,7 +139,7 @@ export function mountPublic(activeKey: string) {
         <p class="mb-0">Proyek portofolio independen. Semua dataset adalah data sintetis untuk wilayah fiktif "Kabupaten Contoh".
         Tidak terhubung dengan portal Satu Data Indonesia atau instansi pemerintah mana pun.</p></div>
       <div class="col-6 col-md-3"><h2>Jelajahi</h2><ul><li><a href="/katalog.html">Katalog data</a></li><li><a href="/katalog.html?sort=popular">Paling banyak diunduh</a></li><li><a href="/#topik">Topik</a></li></ul></div>
-      <div class="col-6 col-md-4"><h2>Untuk pengembang</h2><ul><li><a href="/api.html">API data terbuka</a></li><li><a href="/api/v1/datasets">/api/v1/datasets</a></li><li><a href="/masuk.html">Ruang kerja produsen data</a></li></ul></div>
+      <div class="col-6 col-md-4"><h2>Lainnya</h2><ul><li><a href="/masuk.html">Masuk untuk produsen data</a></li><li><a href="/api.html">Untuk pengembang aplikasi</a></li></ul></div>
     </div><div class="bottom d-flex flex-wrap justify-content-between gap-2"><span>© ${year} SatuData Daerah · demo portofolio</span><span>Foto banner: Silas Baisch / Unsplash</span></div></div></footer>`,
   );
   $('#main')!.append(page);

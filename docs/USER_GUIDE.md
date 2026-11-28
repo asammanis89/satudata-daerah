@@ -34,3 +34,16 @@ python -I tools/datacheck.py data.csv --json     # laporan JSON
 python -I tools/datacheck.py data.csv --clean bersih.csv
 ```
 Kode keluar 1 jika ada galat yang menghalangi unggah.
+
+## Tampilan Situs (khusus administrator)
+Menu **Tampilan Situs** dipakai untuk mengganti banner beranda.
+1. Pilih atau seret foto ke kotak **Foto banner beranda**. Format JPG, PNG, atau WebP, maksimal 2 MB.
+2. Ubah **Judul** dan **Keterangan**, lalu tekan **Simpan**. Kolom yang dikosongkan kembali ke teks bawaan.
+3. Tekan **Lihat hasil** untuk membuka beranda.
+4. **Kembalikan ke bawaan** menghapus semua perubahan.
+
+Karena ini demo publik, perubahan hanya tersimpan di browser yang Anda pakai (IndexedDB/localStorage).
+Pengunjung lain tetap melihat tampilan bawaan, dan perubahan hilang bila data situs di browser dihapus.
+
+## Tema terang dan gelap
+Tombol bulan/matahari di bagian atas mengganti tema. Pilihan disimpan di browser; kunjungan pertama mengikuti pengaturan perangkat.

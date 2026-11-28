@@ -78,9 +78,12 @@ setHtml(
         </tbody></table>
       </div>
       <div class="card card-body mb-3">
-        <h2 class="h6 mb-3"><i class="bi bi-code-slash text-primary me-2" aria-hidden="true"></i>Akses lewat API</h2>
-        <pre class="code-block mb-2"><code>GET ${origin}/api/v1/datasets/${d.slug}/data?limit=100&amp;offset=0</code></pre>
-        <a class="small" href="/api.html">Dokumentasi API</a>
+        <details class="dev-access">
+          <summary><i class="bi bi-plug-fill text-primary me-2" aria-hidden="true"></i>Untuk pengembang aplikasi</summary>
+          <p class="small text-muted mt-2">Tidak perlu dibaca kalau Anda hanya ingin mengunduh. Bagian ini untuk programmer yang ingin aplikasinya membaca data ini secara otomatis.</p>
+          <pre class="code-block mb-2"><code>GET ${origin}/api/v1/datasets/${d.slug}/data?limit=100&amp;offset=0</code></pre>
+          <a class="small" href="/api.html">Panduan lengkap untuk pengembang</a>
+        </details>
       </div>
       <div class="card card-body mb-3">
         <h2 class="h6 mb-3"><i class="bi bi-clock-history text-primary me-2" aria-hidden="true"></i>Riwayat versi</h2>

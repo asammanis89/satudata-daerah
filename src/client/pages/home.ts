@@ -3,8 +3,11 @@ import { Chart } from 'chart.js';
 import { api } from '../lib/api';
 import { $, emptyState, formatDate, html, setHtml } from '../lib/dom';
 import { mountPublic } from '../lib/layout';
+import { applyOverrides } from '../lib/site-overrides';
 import { number, topicTone } from '../lib/ui';
 
+// Saved banner photo/texts from this browser only (see site.ts); not awaited so the page renders immediately.
+void applyOverrides();
 mountPublic('home');
 
 const [stats, topics] = await Promise.all([api('/v1/stats').catch(() => null), api('/v1/topics').catch(() => null)]);

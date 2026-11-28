@@ -13,10 +13,10 @@
     <div id="page" hidden>
       <div class="container pb-4">
         <div class="row g-3 mb-3">
-          <div class="col-lg-8"><section class="banner" aria-labelledby="home-title">
+          <div class="col-lg-8"><section class="banner" aria-labelledby="home-title" data-editable-bg="banner">
             <div><span class="eyebrow"><i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>Portal Data Terbuka · Kabupaten Contoh (fiktif)</span></div>
-            <h1 id="home-title">Data daerah yang sudah diperiksa walidata, <span class="script">tinggal unduh</span></h1>
-            <p>Cari dataset sektoral, lihat isinya dalam tabel dan grafik, lalu unduh sebagai CSV, Excel, atau JSON. Semua angka di portal ini sintetis.</p>
+            <h1 id="home-title" data-editable="hero_title">Data daerah yang sudah diperiksa walidata, <span class="script">tinggal unduh</span></h1>
+            <p data-editable="hero_text">Cari dataset sektoral, lihat isinya dalam tabel dan grafik, lalu unduh sebagai CSV, Excel, atau JSON. Semua angka di portal ini sintetis.</p>
             <div class="d-flex flex-wrap gap-2"><a class="btn btn-light" href="/katalog.html"><i class="bi bi-grid-3x3-gap-fill me-1" aria-hidden="true"></i>Jelajahi katalog</a><a class="btn btn-outline-light" href="#topik">Lihat topik</a></div>
           </section></div>
           <div class="col-lg-4"><div class="search-card">
@@ -39,7 +39,7 @@
           </div>
           <div class="col-lg-4 d-grid gap-3 align-content-start">
             <div class="side-card green"><h3><i class="bi bi-cloud-arrow-down-fill me-2" aria-hidden="true"></i>Unduh 3 format</h3><p>Setiap dataset tersedia sebagai CSV, Excel (XLSX), dan JSON, lengkap dengan metadata.</p><a class="btn btn-sm" href="/katalog.html">Mulai unduh</a></div>
-            <div class="side-card pink"><h3><i class="bi bi-code-slash me-2" aria-hidden="true"></i>Data untuk aplikasi</h3><p>Ambil data lewat API tanpa perlu kunci akses.</p><code>GET /api/v1/datasets</code><div class="mt-2"><a class="btn btn-sm" href="/api.html">Dokumentasi API</a></div></div>
+            <div class="side-card pink"><h3><i class="bi bi-question-circle-fill me-2" aria-hidden="true"></i>Baru pertama kali?</h3><p>Pilih topik, buka dataset, lalu tekan tombol <b>Unduh</b>. File bisa langsung dibuka di Excel.</p><a class="btn btn-sm" href="/katalog.html">Lihat katalog</a></div>
             <div class="side-card dark"><h3><i class="bi bi-building-fill-gear me-2" aria-hidden="true"></i>Produsen data?</h3><p>Unggah file CSV atau Excel. Sistem memeriksa isinya, lalu walidata yang menerbitkan.</p><a class="btn btn-sm" href="/masuk.html">Masuk ruang kerja</a></div>
           </div>
         </div>

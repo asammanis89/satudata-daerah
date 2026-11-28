@@ -61,3 +61,14 @@ server change is one added column (`organization_acronym`) in the `/v1/stats` po
 Browser (local, 1280 px and 375 px): home, catalogue register, dataset page, workspace dashboard and dataset list render; no
 horizontal scroll at 375 px. Found and fixed: `row g-5` gutters overflowed the container on narrow screens (12 px) → `g-4 gx-lg-5`.
 Live v6: home headline, footer link "API data terbuka", catalogue (9 rows, Newsreader headings), `/api/health` ok.
+
+## Redesign 2 + theme + motion + Tampilan Situs (2026-11-28)
+`npm run typecheck` ✔ · `npm test` (SQLite) ✔ **56 / 56** (new: theme/count-up parsing 7, image sniffing/validation/text cleaning 5) ·
+`npm run build` ✔ · `npm audit --omit=dev` ✔ 0 vulnerabilities. MariaDB suite not re-run (no server code changed in this round).
+Browser (local, 1366 px and 375 px): light ↔ dark switch persists; headline/card/row/count-up motion completes to full opacity;
+Tampilan Situs: PNG/JPEG/WebP made in the browser accepted and shown on the public page, SVG rejected with inline error + toast,
+title saved and shown, reset clears it; no horizontal scroll at 375 px. Found and fixed: override text limit (160 → 240) shorter than a
+default text; LaporWarga staff bar wrapped at 1366 px (menu now collapses below 1440 px); images dropped outside the dropzone opened in the tab.
+Live v8 (https://satudata-daerah-demo.space.fast/): home, `/app/site`, `/theme-init.js` 200, `/api/health` ok. Console shows only the known
+Spacefast analytics request blocked by our CSP and the expected 401 from `/auth/me` when signed out.
+Not verified: screen reader, Safari/Firefox (View Transitions are Chromium-only and simply skipped elsewhere).

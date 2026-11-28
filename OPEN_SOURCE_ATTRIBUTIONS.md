@@ -11,7 +11,8 @@ Versions from `package-lock.json` (2026-11-27). Used as dependencies under their
 | chart.js | 4.6.2 | MIT | Charts |
 | read-excel-file | 9.3.20 | MIT | Reading XLSX uploads in the browser |
 | write-excel-file | 4.1.1 | MIT | XLSX downloads in the browser |
-| @fontsource/newsreader, ibm-plex-sans, ibm-plex-mono | 5.3.0 / 5.3.0 / 5.3.0 | OFL-1.1 | Typefaces (headings, body, figures) |
+| @fontsource/poppins, inter | 5.3.0 / 5.3.0 | OFL-1.1 | Typefaces (headings, body) |
+| gsap (+ ScrollTrigger) | 3.15.1 | GSAP Standard "No Charge" License (https://gsap.com/standard-license) | Page motion |
 
 ## Development / test
 vite 8.4.0 (MIT), typescript 7.0.2 (Apache-2.0), esbuild 0.28.2 (MIT), vitest 5.1.2 (MIT), tsx 4.23.15 (MIT),
@@ -19,3 +20,8 @@ vite 8.4.0 (MIT), typescript 7.0.2 (Apache-2.0), esbuild 0.28.2 (MIT), vitest 5.
 
 ## Tools
 Python 3 standard library only (`tools/datacheck.py`). MariaDB 10.4.32 from XAMPP (GPL-2.0) for parity tests. Spacefast CLI for deployment.
+
+## Photos
+| File | Author | Source | License |
+|---|---|---|---|
+| `public/img/banner.webp` | Silas Baisch | https://unsplash.com/photos/aerial-view-of-ricefield-PvBECXDZw84 | Unsplash License (free use, no attribution required; credited anyway) |
