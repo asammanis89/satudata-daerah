@@ -26,20 +26,22 @@ const origin = location.origin;
 const period = d.temporal_start === d.temporal_end ? String(d.temporal_start) : `${d.temporal_start}–${d.temporal_end}`;
 setHtml(
   box,
-  html`<header class="doc-head">
-      <div class="kicker">${d.topic_name} · ${d.organization_name}</div>
+  html`<header class="doc-banner">
+      <span class="topic-chip"><i class="bi bi-${d.topic_icon}" aria-hidden="true"></i>${d.topic_name}</span>
       <h1>${d.title}</h1>
       <p style="white-space: pre-wrap">${d.description}</p>
+      <div class="facts"><span><i class="bi bi-building me-1" aria-hidden="true"></i>${d.organization_name}</span><span><i class="bi bi-calendar3 me-1" aria-hidden="true"></i>${period}</span>
+        <span><i class="bi bi-table me-1" aria-hidden="true"></i>${number(Number(d.row_count))} baris</span><span><i class="bi bi-download me-1" aria-hidden="true"></i>${number(Number(d.download_count))} unduhan</span></div>
     </header>
-    <div class="row g-4 gx-lg-5">
+    <div class="row g-4">
     <div class="col-lg-8">
-      <section class="mb-5" aria-labelledby="preview-title">
-        <div class="section-title"><h2 id="preview-title">Pratinjau data</h2><span class="small text-muted num">${number(Number(d.row_count))} baris · ${d.column_count} kolom</span></div>
-        <div id="preview"></div><div id="preview-pager" class="mt-2"></div>
+      <section class="card mb-4" aria-labelledby="preview-title">
+        <div class="card-header d-flex justify-content-between align-items-center"><h2 class="h6 mb-0" id="preview-title"><i class="bi bi-table text-primary me-2" aria-hidden="true"></i>Pratinjau data</h2><span class="badge-soft">${number(Number(d.row_count))} baris · ${d.column_count} kolom</span></div>
+        <div id="preview"></div><div id="preview-pager" class="p-2"></div>
       </section>
 
-      <section class="mb-5" aria-labelledby="chart-title">
-        <div class="section-title"><h2 id="chart-title">Grafik cepat</h2></div>
+      <section class="card card-body mb-4" aria-labelledby="chart-title">
+        <h2 class="h6 mb-3" id="chart-title"><i class="bi bi-bar-chart-fill text-primary me-2" aria-hidden="true"></i>Grafik cepat</h2>
         <form id="chart-form" class="row g-2 align-items-end mb-3">
           <div class="col-md-3"><label class="form-label small" for="c-x">Kelompokkan menurut</label><select class="form-select form-select-sm" id="c-x"></select></div>
           <div class="col-md-3"><label class="form-label small" for="c-y">Nilai</label><select class="form-select form-select-sm" id="c-y"></select></div>
@@ -50,21 +52,21 @@ setHtml(
         <table class="visually-hidden" id="chart-table"></table>
       </section>
 
-      <section aria-labelledby="cols-title"><div class="section-title"><h2 id="cols-title">Struktur kolom</h2></div>${columnsTable(columns)}</section>
+      <section class="card card-body" aria-labelledby="cols-title"><h2 class="h6 mb-3" id="cols-title"><i class="bi bi-list-columns-reverse text-primary me-2" aria-hidden="true"></i>Struktur kolom</h2>${columnsTable(columns)}</section>
     </div>
 
     <aside class="col-lg-4">
-      <div class="panel">
-        <div class="kicker mb-2">Unduh</div>
-        <div class="download-list">
-          <a class="btn btn-primary" href="/api/v1/datasets/${d.slug}/download?format=csv">CSV <span class="fmt">UTF-8</span></a>
-          <button class="btn btn-outline-primary" id="dl-xlsx">Excel <span class="fmt">XLSX</span></button>
-          <a class="btn btn-outline-primary" href="/api/v1/datasets/${d.slug}/download?format=json">JSON <span class="fmt">array</span></a>
+      <div class="card card-body mb-3">
+        <h2 class="h6 mb-3"><i class="bi bi-cloud-arrow-down-fill text-primary me-2" aria-hidden="true"></i>Unduh data</h2>
+        <div class="d-grid gap-2">
+          <a class="btn btn-primary" href="/api/v1/datasets/${d.slug}/download?format=csv"><i class="bi bi-filetype-csv me-2" aria-hidden="true"></i>CSV</a>
+          <button class="btn btn-outline-primary" id="dl-xlsx"><i class="bi bi-file-earmark-excel me-2" aria-hidden="true"></i>Excel (XLSX)</button>
+          <a class="btn btn-outline-primary" href="/api/v1/datasets/${d.slug}/download?format=json"><i class="bi bi-filetype-json me-2" aria-hidden="true"></i>JSON</a>
         </div>
         <p class="small text-muted mt-2 mb-0">Lisensi: ${LICENSE_LABELS[d.license as keyof typeof LICENSE_LABELS] ?? d.license}. Cantumkan sumber saat menggunakan data.</p>
       </div>
-      <div class="panel">
-        <div class="kicker mb-2">Metadata</div>
+      <div class="card card-body mb-3">
+        <h2 class="h6 mb-3"><i class="bi bi-info-circle-fill text-primary me-2" aria-hidden="true"></i>Metadata</h2>
         <table class="meta-table"><tbody>
         ${[
           ['Produsen', d.organization_name], ['Topik', d.topic_name], ['Cakupan waktu', period],
@@ -75,14 +77,14 @@ setHtml(
         ${d.methodology ? html`<tr><th scope="row">Metodologi</th><td>${d.methodology}</td></tr>` : ''}
         </tbody></table>
       </div>
-      <div class="panel">
-        <div class="kicker mb-2">Akses lewat API</div>
+      <div class="card card-body mb-3">
+        <h2 class="h6 mb-3"><i class="bi bi-code-slash text-primary me-2" aria-hidden="true"></i>Akses lewat API</h2>
         <pre class="code-block mb-2"><code>GET ${origin}/api/v1/datasets/${d.slug}/data?limit=100&amp;offset=0</code></pre>
         <a class="small" href="/api.html">Dokumentasi API</a>
       </div>
-      <div class="panel">
-        <div class="kicker mb-2">Riwayat versi</div>
-        <ul class="ruled-list">
+      <div class="card card-body mb-3">
+        <h2 class="h6 mb-3"><i class="bi bi-clock-history text-primary me-2" aria-hidden="true"></i>Riwayat versi</h2>
+        <ul class="list-unstyled mb-0 d-grid gap-2">
         ${d.versions.map((v: any) => html`<li class="d-flex justify-content-between small"><span class="num">v${v.version_no} · ${number(Number(v.row_count))} baris</span><span class="text-muted">${dateText(v.published_at)}${v.status === 'published' ? ' · aktif' : ''}</span></li>`)}
         </ul>
       </div>

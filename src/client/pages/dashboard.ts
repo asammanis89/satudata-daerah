@@ -49,7 +49,7 @@ try {
   await document.fonts.ready;
   new Chart($<HTMLCanvasElement>('#topic-chart')!, {
     type: 'bar',
-    data: { labels: d.by_topic.map((t: any) => t.label), datasets: [{ data: d.by_topic.map((t: any) => t.total), backgroundColor: '#1e40af', borderRadius: 0 }] },
+    data: { labels: d.by_topic.map((t: any) => t.label), datasets: [{ data: d.by_topic.map((t: any) => t.total), backgroundColor: ['#3b82f6', '#22c55e', '#f97316', '#8b5cf6', '#ec4899', '#14b8a6', '#eab308', '#0ea5e9'], borderRadius: 8 }] },
     options: { indexAxis: 'y', maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { precision: 0 } } } },
   });
   $('#demo-reset')?.addEventListener('click', async (e) => {

@@ -2,7 +2,9 @@ import '../styles/app.css';
 import type { Role } from '../../shared/constants';
 import { ROLE_LABELS } from '../../shared/constants';
 import { api } from './api';
-import { $, confirmDialog, html, raw, setHtml, showError, toast } from './dom';
+import { startMotion } from './motion';
+import { initTheme, themeToggleButton } from './theme';
+import { $, confirmDialog, html, initials, raw, setHtml, showError, toast } from './dom';
 
 export interface CurrentUser {
   id: number;
@@ -14,20 +16,21 @@ export interface CurrentUser {
 interface NavItem {
   key: string;
   label: string;
+  icon: string;
   href: string;
   roles: Role[];
 }
 
 const ALL: Role[] = ['admin', 'walidata', 'produsen'];
 const NAV: NavItem[] = [
-  { key: 'dashboard', label: 'Dasbor', href: '/app/dashboard.html', roles: ALL },
-  { key: 'datasets', label: 'Kelola dataset', href: '/app/datasets.html', roles: ALL },
-  { key: 'topics', label: 'Topik', href: '/app/topics.html', roles: ['admin', 'walidata'] },
-  { key: 'organizations', label: 'Produsen data', href: '/app/organizations.html', roles: ['admin', 'walidata'] },
-  { key: 'users', label: 'Manajemen akun', href: '/app/users.html', roles: ['admin'] },
-  { key: 'activity', label: 'Log aktivitas', href: '/app/activity.html', roles: ['admin'] },
-  { key: 'account', label: 'Akun & kata sandi', href: '/app/account.html', roles: ALL },
-  { key: 'portal', label: 'Portal publik ↗', href: '/katalog.html', roles: ALL },
+  { key: 'dashboard', label: 'Dasbor', icon: 'grid-1x2-fill', href: '/app/dashboard.html', roles: ALL },
+  { key: 'datasets', label: 'Kelola Dataset', icon: 'database-fill', href: '/app/datasets.html', roles: ALL },
+  { key: 'topics', label: 'Topik', icon: 'tags-fill', href: '/app/topics.html', roles: ['admin', 'walidata'] },
+  { key: 'organizations', label: 'Produsen Data', icon: 'building-fill', href: '/app/organizations.html', roles: ['admin', 'walidata'] },
+  { key: 'users', label: 'Akun', icon: 'people-fill', href: '/app/users.html', roles: ['admin'] },
+  { key: 'activity', label: 'Log Aktivitas', icon: 'clock-history', href: '/app/activity.html', roles: ['admin'] },
+  { key: 'account', label: 'Kata Sandi', icon: 'shield-lock-fill', href: '/app/account.html', roles: ALL },
+  { key: 'portal', label: 'Portal Publik', icon: 'globe2', href: '/', roles: ALL },
 ];
 
 export const DEMO_NOTICE = 'Demo portofolio independen — bukan sistem resmi pemerintah. Seluruh data bersifat sintetis.';
@@ -55,28 +58,32 @@ export async function mountApp(activeKey: string, allowed: Role[] = ['admin', 'w
   const keep = [...document.body.children].filter((el) => el.tagName !== 'SCRIPT');
   const items = NAV.filter((item) => item.roles.includes(user.role));
 
-  // Same masthead as the public portal (one publication, two rooms); tasks sit in a tab row under it.
+  // Same header + blue pill bar as the public portal; the pill bar carries the workspace tasks.
   setHtml(
     document.body,
     html`<a class="visually-hidden-focusable btn btn-light position-absolute m-2" href="#main">Lewati ke konten</a>
     <div class="demo-banner" role="note">${DEMO_NOTICE}</div>
-    <header class="masthead"><div class="container">
-      <a class="logo" href="/app/dashboard.html" aria-label="Ruang kerja SatuData Daerah — dasbor"><img src="/brand/logo.svg" alt="SatuData Daerah" width="180" height="36" /></a>
-      <span class="kicker d-none d-md-inline">Ruang kerja data</span>
-      <div class="workspace-user">
-        <span class="text-end lh-sm d-none d-sm-block"><span class="fw-semibold d-block">${user.name}</span><span class="text-muted">${ROLE_LABELS[user.role]}</span></span>
-        <button class="btn btn-light btn-sm" id="logout">Keluar</button>
+    <header class="site-top"><div class="container">
+      <a class="logo" href="/app/dashboard.html" aria-label="Ruang kerja SatuData Daerah — dasbor"><img class="logo-light" src="/brand/logo.svg" alt="SatuData Daerah" width="200" height="40" /><img class="logo-dark" src="/brand/logo-on-dark.svg" alt="" width="200" height="40" /></a>
+      <span class="badge-soft d-none d-md-inline">Ruang Kerja Data</span>
+      <div class="actions workspace-user">
+        ${themeToggleButton()}
+        <span class="text-end lh-sm d-none d-sm-block"><span class="fw-semibold d-block">${user.name}</span><span class="text-muted small">${ROLE_LABELS[user.role]}</span></span>
+        <span class="avatar" aria-hidden="true">${initials(user.name)}</span>
+        <button class="btn btn-light btn-sm" id="logout"><i class="bi bi-box-arrow-right me-1" aria-hidden="true"></i>Keluar</button>
       </div>
     </div></header>
-    <nav class="workspace-nav" aria-label="Navigasi ruang kerja"><div class="container">
-      ${items.map((i) => html`<a class="${i.key === activeKey ? 'active' : ''}" href="${i.href}" ${i.key === activeKey ? raw('aria-current="page"') : ''}>${i.label}</a>`)}
-    </div></nav>
+    <div class="pillbar-wrap"><div class="container"><nav class="pillbar" aria-label="Navigasi ruang kerja">
+      ${items.map((i) => html`<a class="${i.key === activeKey ? 'active' : ''}" href="${i.href}" ${i.key === activeKey ? raw('aria-current="page"') : ''}><i class="bi bi-${i.icon}" aria-hidden="true"></i>${i.label}</a>`)}
+    </nav></div></div>
     <main class="container workspace-main" id="main" tabindex="-1"></main>`,
   );
   const main = $('#main')!;
   main.append(pageContent);
   pageContent.hidden = false;
   document.body.append(...keep);
+  initTheme();
+  startMotion();
 
   $('#logout')!.addEventListener('click', async () => {
     if (!(await confirmDialog({ title: 'Keluar', message: 'Akhiri sesi Anda sekarang?', confirmText: 'Keluar', danger: false }))) return;
@@ -107,40 +114,45 @@ export function mountPublic(activeKey: string) {
   page.remove();
   const keep = [...document.body.children].filter((el) => el.tagName !== 'SCRIPT');
   const links = [
-    ['katalog', '/katalog.html', 'Katalog data'],
-    ['topik', '/#topik', 'Topik'],
+    ['home', '/', 'house-door-fill', 'Beranda'],
+    ['katalog', '/katalog.html', 'grid-3x3-gap-fill', 'Katalog Data'],
+    ['topik', '/#topik', 'tags-fill', 'Topik'],
+    ['populer', '/katalog.html?sort=popular', 'fire', 'Terpopuler'],
   ];
   const year = new Date().getFullYear();
   setHtml(
     document.body,
     html`<a class="visually-hidden-focusable btn btn-light position-absolute m-2" href="#main">Lewati ke konten</a>
     <div class="demo-banner" role="note">${DEMO_NOTICE}</div>
-    <header class="masthead"><div class="container">
-      <a class="logo" href="/" aria-label="SatuData Daerah — beranda"><img src="/brand/logo.svg" alt="SatuData Daerah" width="180" height="36" /></a>
-      <nav aria-label="Navigasi publik">
-        ${links.map(([key, href, label]) => html`<a href="${href}" class="${key === activeKey ? 'active' : ''}" ${key === activeKey ? raw('aria-current="page"') : ''}>${label}</a>`)}
-        <a href="/masuk.html" class="signin ${activeKey === 'masuk' ? 'active' : ''}" id="signin-link">Masuk</a>
-      </nav>
+    <header class="site-top"><div class="container">
+      <a class="logo" href="/" aria-label="SatuData Daerah — beranda"><img class="logo-light" src="/brand/logo.svg" alt="SatuData Daerah" width="200" height="40" /><img class="logo-dark" src="/brand/logo-on-dark.svg" alt="" width="200" height="40" /></a>
+      <div class="actions">${themeToggleButton()}<a href="/masuk.html" class="btn btn-accent btn-sm px-3" id="signin-link"><i class="bi bi-person-circle me-1" aria-hidden="true"></i>Masuk</a></div>
     </div></header>
+    <div class="pillbar-wrap"><div class="container"><nav class="pillbar" aria-label="Navigasi publik">
+      ${links.map(([key, href, icon, label]) => html`<a href="${href}" class="${key === activeKey ? 'active' : ''}" ${key === activeKey ? raw('aria-current="page"') : ''}><i class="bi bi-${icon}" aria-hidden="true"></i>${label}</a>`)}
+      <form action="/katalog.html" role="search"><i class="bi bi-search" aria-hidden="true"></i><label class="visually-hidden" for="nav-q">Cari dataset</label><input id="nav-q" name="q" type="search" placeholder="Cari dataset…" maxlength="100" /></form>
+    </nav></div></div>
     <main id="main" tabindex="-1"></main>
     <footer class="site-footer"><div class="container"><div class="row g-4">
-      <div class="col-md-5"><img src="/brand/logo.svg" alt="SatuData Daerah" width="160" height="32" class="mb-2" />
+      <div class="col-md-5"><img src="/brand/logo-on-dark.svg" alt="SatuData Daerah" width="190" height="38" class="mb-3" />
         <p class="mb-0">Proyek portofolio independen. Semua dataset adalah data sintetis untuk wilayah fiktif "Kabupaten Contoh".
         Tidak terhubung dengan portal Satu Data Indonesia atau instansi pemerintah mana pun.</p></div>
-      <div class="col-6 col-md-3"><h2>Data</h2><ul><li><a href="/katalog.html">Katalog data</a></li><li><a href="/katalog.html?sort=popular">Paling banyak diunduh</a></li><li><a href="/#topik">Indeks topik</a></li></ul></div>
-      <div class="col-6 col-md-4"><h2>Untuk pengembang</h2><ul><li><a href="/api.html">API data terbuka</a></li><li><a href="/api/v1/datasets" class="mono">/api/v1/datasets</a></li><li><a href="/masuk.html">Ruang kerja produsen data</a></li></ul></div>
-    </div><p class="small text-muted mt-4 mb-0">© ${year} · demo portofolio · data sintetis</p></div></footer>`,
+      <div class="col-6 col-md-3"><h2>Jelajahi</h2><ul><li><a href="/katalog.html">Katalog data</a></li><li><a href="/katalog.html?sort=popular">Paling banyak diunduh</a></li><li><a href="/#topik">Topik</a></li></ul></div>
+      <div class="col-6 col-md-4"><h2>Untuk pengembang</h2><ul><li><a href="/api.html">API data terbuka</a></li><li><a href="/api/v1/datasets">/api/v1/datasets</a></li><li><a href="/masuk.html">Ruang kerja produsen data</a></li></ul></div>
+    </div><div class="bottom d-flex flex-wrap justify-content-between gap-2"><span>© ${year} SatuData Daerah · demo portofolio</span><span>Foto banner: Silas Baisch / Unsplash</span></div></div></footer>`,
   );
   $('#main')!.append(page);
   page.hidden = false;
   document.body.append(...keep);
+  initTheme();
+  startMotion();
   // Show "Dasbor" instead of "Masuk" when already signed in.
   api<{ user: CurrentUser }>('/auth/me', { redirectOn401: false })
     .then(() => {
       const login = document.querySelector<HTMLAnchorElement>('#signin-link');
       if (login) {
         login.href = '/app/dashboard.html';
-        login.textContent = 'Ruang kerja';
+        setHtml(login, html`<i class="bi bi-grid-1x2-fill me-1" aria-hidden="true"></i>Ruang Kerja`);
       }
     })
     .catch(() => undefined);

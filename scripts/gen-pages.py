@@ -12,6 +12,7 @@ def page(path, title, body, script, extra=""):
 <html lang="id">
   <head>
     <meta charset="utf-8" />
+    <script src="/theme-init.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="SatuData Daerah — demo portal data terbuka (proyek portofolio independen, data sintetis)." />
     <meta name="robots" content="noindex" />
@@ -28,79 +29,94 @@ def page(path, title, body, script, extra=""):
 """, encoding="utf-8")
 
 
-page("index.html", "Beranda", f"""      <section class="lede"><div class="container">
-        <div class="kicker">Portal data terbuka · Kabupaten Contoh (fiktif)</div>
-        <h1>Statistik sektoral, diverifikasi sebelum terbit.</h1>
-        <p class="mb-4">Setiap dataset diperiksa walidata, punya metadata lengkap, dan bisa diunduh sebagai CSV, Excel, atau JSON. Semua angka di sini sintetis.</p>
-        <form class="search-bar" action="/katalog.html" role="search">
-          <label class="visually-hidden" for="hero-q">Cari dataset</label>
-          <input id="hero-q" name="q" type="search" placeholder="Cari judul atau kata kunci" maxlength="100" />
-          <button class="btn btn-ink" type="submit">Cari</button>
-        </form>
-        <div class="search-hints" id="search-hints"></div>
-      </div></section>
-      <div class="container"><div class="figures" id="home-stats" aria-label="Ringkasan katalog"></div></div>
-      <div class="container py-5"><div class="row g-4 gx-lg-5">
-        <section class="col-lg-7" id="topik" aria-labelledby="topik-title">
-          <div class="section-title"><h2 id="topik-title">Indeks topik</h2><a href="/katalog.html">Seluruh katalog</a></div>
-          <ul class="index-list" id="home-topics">{SPINNER}</ul>
-        </section>
-        <div class="col-lg-5">
-          <section aria-labelledby="recent-title" class="mb-5"><div class="section-title"><h2 id="recent-title">Baru terbit</h2></div><ul class="ruled-list" id="home-recent"></ul></section>
-          <section aria-labelledby="popular-title"><div class="section-title"><h2 id="popular-title">Paling banyak diunduh</h2><a href="/katalog.html?sort=popular">Lihat urutan</a></div><ul class="ruled-list" id="home-popular"></ul></section>
+page("index.html", "Beranda", f"""      <div class="container pb-4">
+        <div class="row g-3 mb-3">
+          <div class="col-lg-8"><section class="banner" aria-labelledby="home-title">
+            <div><span class="eyebrow"><i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>Portal Data Terbuka · Kabupaten Contoh (fiktif)</span></div>
+            <h1 id="home-title">Data daerah yang sudah diperiksa walidata, <span class="script">tinggal unduh</span></h1>
+            <p>Cari dataset sektoral, lihat isinya dalam tabel dan grafik, lalu unduh sebagai CSV, Excel, atau JSON. Semua angka di portal ini sintetis.</p>
+            <div class="d-flex flex-wrap gap-2"><a class="btn btn-light" href="/katalog.html"><i class="bi bi-grid-3x3-gap-fill me-1" aria-hidden="true"></i>Jelajahi katalog</a><a class="btn btn-outline-light" href="#topik">Lihat topik</a></div>
+          </section></div>
+          <div class="col-lg-4"><div class="search-card">
+            <h2><i class="bi bi-search me-2" aria-hidden="true"></i>Cari dataset</h2>
+            <p class="small mb-0" style="color:#e0e9ff">Ketik judul, kata kunci, atau nama produsen data.</p>
+            <form class="field" action="/katalog.html" role="search"><label class="visually-hidden" for="hero-q">Cari dataset</label><input id="hero-q" name="q" type="search" placeholder="mis. penduduk, sekolah, sampah" maxlength="100" /><button class="btn btn-primary" type="submit">Cari</button></form>
+            <div class="small fw-semibold mb-2">Topik populer</div>
+            <div class="chips" id="search-hints"></div>
+            <div class="mt-auto pt-3 small" style="color:#e0e9ff"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>Setiap dataset diperiksa walidata sebelum terbit.</div>
+          </div></div>
         </div>
-      </div></div>""", "home")
+        <div class="row g-3 mb-4" id="home-stats" aria-label="Ringkasan katalog"></div>
+        <div class="row g-3">
+          <div class="col-lg-8">
+            <div class="card mb-3"><div class="card-header d-flex justify-content-between align-items-center"><span><i class="bi bi-stars text-primary me-2" aria-hidden="true"></i>Baru terbit</span><a class="small" href="/katalog.html">Lihat semua</a></div>
+              <div class="table-responsive"><table class="table table-hover table-stack"><thead><tr><th>Dataset</th><th>Produsen</th><th>Terbit</th></tr></thead><tbody id="home-recent"></tbody></table></div></div>
+            <div class="card"><div class="card-header"><i class="bi bi-bar-chart-fill text-primary me-2" aria-hidden="true"></i>Paling banyak diunduh</div><div class="card-body">
+              <div class="chart-box" style="height:240px"><canvas id="pop-chart" role="img" aria-label="Lima dataset dengan unduhan terbanyak"></canvas></div>
+              <table class="visually-hidden" id="pop-table"></table></div></div>
+          </div>
+          <div class="col-lg-4 d-grid gap-3 align-content-start">
+            <div class="side-card green"><h3><i class="bi bi-cloud-arrow-down-fill me-2" aria-hidden="true"></i>Unduh 3 format</h3><p>Setiap dataset tersedia sebagai CSV, Excel (XLSX), dan JSON, lengkap dengan metadata.</p><a class="btn btn-sm" href="/katalog.html">Mulai unduh</a></div>
+            <div class="side-card pink"><h3><i class="bi bi-code-slash me-2" aria-hidden="true"></i>Data untuk aplikasi</h3><p>Ambil data lewat API tanpa perlu kunci akses.</p><code>GET /api/v1/datasets</code><div class="mt-2"><a class="btn btn-sm" href="/api.html">Dokumentasi API</a></div></div>
+            <div class="side-card dark"><h3><i class="bi bi-building-fill-gear me-2" aria-hidden="true"></i>Produsen data?</h3><p>Unggah file CSV atau Excel. Sistem memeriksa isinya, lalu walidata yang menerbitkan.</p><a class="btn btn-sm" href="/masuk.html">Masuk ruang kerja</a></div>
+          </div>
+        </div>
+        <section class="mt-4" id="topik" aria-labelledby="topik-title">
+          <div class="d-flex justify-content-between align-items-end mb-3"><h2 class="h4 mb-0" id="topik-title">Jelajahi menurut topik</h2><a href="/katalog.html">Semua dataset</a></div>
+          <div class="row g-3" id="home-topics">{SPINNER}</div>
+        </section>
+      </div>""", "home")
 
-page("katalog.html", "Katalog Data", f"""      <div class="container py-4">
-        <header class="doc-head"><div class="kicker">Register dataset</div><h1>Katalog data</h1><p id="catalog-count">Dataset yang telah diverifikasi walidata.</p></header>
-        <div class="row g-4 gx-lg-5">
-          <aside class="col-lg-3 facets">
-            <form id="filters" role="search">
-              <h2><label for="f-q">Kata kunci</label></h2><input type="search" class="form-control" id="f-q" name="q" maxlength="100" />
-              <h2><label for="f-topic">Topik</label></h2><select class="form-select" id="f-topic" name="topic"></select>
-              <h2><label for="f-org">Produsen data</label></h2><select class="form-select" id="f-org" name="organization"></select>
-              <button type="reset" class="btn btn-light w-100 mt-4">Hapus filter</button>
-            </form>
+page("katalog.html", "Katalog Data", f"""      <div class="container pb-4">
+        <div class="page-header"><div><h1>Katalog Data</h1><p class="lead-sm" id="catalog-count">Dataset yang telah diverifikasi walidata.</p></div>
+          <div class="d-flex align-items-center gap-2"><label class="small text-muted" for="f-sort">Urutkan</label>
+          <select class="form-select form-select-sm w-auto" id="f-sort" name="sort" form="filters"><option value="newest">Terbaru</option><option value="popular">Terpopuler</option><option value="title">Judul A–Z</option></select></div></div>
+        <div class="row g-4">
+          <aside class="col-lg-3">
+            <form id="filters" class="card filter-card" role="search"><div class="card-body">
+              <div class="mb-3"><label class="form-label" for="f-q">Kata kunci</label><input type="search" class="form-control" id="f-q" name="q" maxlength="100" placeholder="Cari…" /></div>
+              <div class="mb-3"><label class="form-label" for="f-topic">Topik</label><select class="form-select" id="f-topic" name="topic"></select></div>
+              <div class="mb-3"><label class="form-label" for="f-org">Produsen data</label><select class="form-select" id="f-org" name="organization"></select></div>
+              <button type="reset" class="btn btn-light w-100"><i class="bi bi-x-circle me-1" aria-hidden="true"></i>Hapus filter</button>
+            </div></form>
           </aside>
           <div class="col-lg-9">
-            <div class="register-toolbar"><span class="kicker" id="result-range">Memuat…</span>
-              <span class="d-flex align-items-center gap-2"><label class="small text-muted" for="f-sort">Urutkan</label>
-              <select class="form-select form-select-sm w-auto" id="f-sort" name="sort" form="filters"><option value="newest">Terbaru</option><option value="popular">Terpopuler</option><option value="title">Judul A–Z</option></select></span></div>
-            <ul class="register" id="results">{SPINNER}</ul><div id="pager" class="mt-3"></div>
+            <div class="small text-muted mb-2" id="result-range">Memuat…</div>
+            <div class="row g-3" id="results">{SPINNER}</div><div id="pager" class="mt-3"></div>
           </div>
         </div>
       </div>""", "catalog")
 
-page("data.html", "Dataset", f"""      <div class="container py-4">
-        <nav aria-label="breadcrumb"><ol class="breadcrumb small mb-0"><li class="breadcrumb-item"><a href="/katalog.html">Katalog</a></li><li class="breadcrumb-item active" aria-current="page" id="crumb">Dataset</li></ol></nav>
+page("data.html", "Dataset", f"""      <div class="container pb-4">
+        <nav aria-label="breadcrumb"><ol class="breadcrumb small"><li class="breadcrumb-item"><a href="/katalog.html">Katalog</a></li><li class="breadcrumb-item active" aria-current="page" id="crumb">Dataset</li></ol></nav>
         <div id="dataset">{SPINNER}</div>
       </div>""", "dataset-public")
 
-page("api.html", "API Data Terbuka", """      <div class="container py-4" style="max-width: 980px">
-        <header class="doc-head"><div class="kicker">Untuk pengembang</div><h1>API data terbuka</h1><p>REST, JSON, tanpa autentikasi, CORS terbuka untuk GET. Hanya dataset yang sudah terbit. Ini API demo portofolio: tanpa jaminan ketersediaan, datanya sintetis.</p></header>
+page("api.html", "API Data Terbuka", """      <div class="container pb-4" style="max-width: 1040px">
+        <div class="doc-banner"><span class="topic-chip"><i class="bi bi-code-slash" aria-hidden="true"></i>Untuk pengembang</span><h1>API Data Terbuka</h1><p>REST, JSON, tanpa autentikasi, CORS terbuka untuk GET. Hanya dataset yang sudah terbit. Ini API demo portofolio: tanpa jaminan ketersediaan, datanya sintetis.</p></div>
         <div id="api-docs"></div>
       </div>""", "api-docs")
 
-page("masuk.html", "Masuk", """      <div class="container py-5" style="max-width: 980px"><div class="row g-4 align-items-start">
+page("masuk.html", "Masuk", """      <div class="container py-4" style="max-width: 1040px"><div class="row g-4 align-items-start">
         <div class="col-lg-6">
-          <div class="kicker">Ruang kerja</div>
-          <h1 class="h2 mb-1">Masuk ruang kerja data</h1>
+          <span class="badge-soft">Ruang kerja</span>
+          <h1 class="h2 mt-2 mb-1">Masuk ruang kerja data</h1>
           <p class="text-muted mb-4">Untuk produsen data, walidata, dan administrator. Portal dan API publik tidak memerlukan akun.</p>
           <div id="login-alert" class="alert d-none" role="alert"></div>
-          <form id="login-form" class="panel" novalidate><div>
+          <form id="login-form" class="card" novalidate><div class="card-body p-4">
             <div class="mb-3"><label for="email" class="form-label">Email</label><input type="email" class="form-control form-control-lg" id="email" name="email" autocomplete="username" required maxlength="150" /></div>
             <div class="mb-3"><label for="password" class="form-label">Kata sandi</label>
               <div class="input-group"><input type="password" class="form-control form-control-lg" id="password" name="password" autocomplete="current-password" required maxlength="200" />
               <button class="btn btn-outline-secondary" type="button" id="toggle-password" aria-label="Tampilkan kata sandi"><i class="bi bi-eye" aria-hidden="true"></i></button></div></div>
-            <button type="submit" class="btn btn-ink btn-lg w-100" id="login-submit">Masuk</button>
+            <button type="submit" class="btn btn-primary btn-lg w-100" id="login-submit">Masuk</button>
           </div></form>
         </div>
         <div class="col-lg-6">
-          <div class="section-title"><h2 class="h5">Akun demo</h2><span class="small text-muted">kata sandi <code>Demo12345</code></span></div>
+          <div class="d-flex justify-content-between align-items-baseline mb-2"><h2 class="h5 mb-0">Akun demo</h2><span class="small text-muted">kata sandi <code>Demo12345</code></span></div>
           <div class="d-grid gap-2">
-            <button type="button" class="btn btn-light text-start demo-account" data-email="produsen@satudata-demo.test"><span class="fw-semibold d-block">Produsen Data (Dinkes)</span><span class="small text-muted">produsen@satudata-demo.test — kelola &amp; unggah dataset kesehatan</span></button>
-            <button type="button" class="btn btn-light text-start demo-account" data-email="walidata@satudata-demo.test"><span class="fw-semibold d-block">Walidata</span><span class="small text-muted">walidata@satudata-demo.test — verifikasi &amp; terbitkan</span></button>
-            <button type="button" class="btn btn-light text-start demo-account" data-email="admin@satudata-demo.test"><span class="fw-semibold d-block">Administrator</span><span class="small text-muted">admin@satudata-demo.test — semua fitur, topik, produsen, akun, log</span></button>
+            <button type="button" class="btn btn-light text-start demo-account p-3" data-email="produsen@satudata-demo.test"><span class="fw-semibold d-block">Produsen Data (Dinkes)</span><span class="small text-muted">produsen@satudata-demo.test — kelola &amp; unggah dataset kesehatan</span></button>
+            <button type="button" class="btn btn-light text-start demo-account p-3" data-email="walidata@satudata-demo.test"><span class="fw-semibold d-block">Walidata</span><span class="small text-muted">walidata@satudata-demo.test — verifikasi &amp; terbitkan</span></button>
+            <button type="button" class="btn btn-light text-start demo-account p-3" data-email="admin@satudata-demo.test"><span class="fw-semibold d-block">Administrator</span><span class="small text-muted">admin@satudata-demo.test — semua fitur, topik, produsen, akun, log</span></button>
           </div>
         </div>
       </div></div>""", "login")

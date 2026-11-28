@@ -33,12 +33,12 @@ async function load() {
     if (id !== req) return;
     const from = r.meta.total ? (r.meta.page - 1) * r.meta.per_page + 1 : 0;
     const to = Math.min(r.meta.total, r.meta.page * r.meta.per_page);
-    $('#catalog-count')!.textContent = `${r.meta.total} dataset terverifikasi walidata. Klik judul untuk pratinjau, grafik, dan unduhan.`;
-    $('#result-range')!.textContent = r.meta.total ? `${from}–${to} dari ${r.meta.total}` : '0 hasil';
-    setHtml(results, r.data.length ? html`${r.data.map(datasetRow)}` : html`<li>${emptyState('search', 'Tidak ada dataset yang cocok.', 'Coba kata kunci lain atau hapus filter.')}</li>`);
+    $('#catalog-count')!.textContent = `${r.meta.total} dataset terverifikasi walidata, siap dipratinjau dan diunduh.`;
+    $('#result-range')!.textContent = r.meta.total ? `Menampilkan ${from}–${to} dari ${r.meta.total} dataset` : 'Tidak ada hasil';
+    setHtml(results, r.data.length ? html`${r.data.map(datasetRow)}` : html`<div class="col-12"><div class="card">${emptyState('search', 'Tidak ada dataset yang cocok.', 'Coba kata kunci lain atau hapus filter.')}</div></div>`);
     pager.append(pagination(r.meta, (p) => push({ ...current(), page: String(p) })));
   } catch (error) {
-    setHtml(results, html`<li>${emptyState('exclamation-triangle', 'Gagal memuat katalog.', (error as Error).message)}</li>`);
+    setHtml(results, html`<div class="col-12"><div class="card">${emptyState('exclamation-triangle', 'Gagal memuat katalog.', (error as Error).message)}</div></div>`);
   }
 }
 
