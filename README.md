@@ -33,30 +33,33 @@ tabel dan grafik, lalu mengunduhnya sebagai CSV, Excel, atau JSON, tanpa perlu a
 
 ## Alur kerjanya
 
-```mermaid
-flowchart LR
-  A[Produsen data<br/>mengunggah CSV / Excel] --> B[Pemeriksaan otomatis<br/>+ skor kualitas]
-  B --> C[Diajukan]
-  C --> D{Walidata}
-  D -- setujui --> E[Terbit di katalog]
-  D -- minta revisi --> A
-  E --> F[Warga melihat tabel & grafik,<br/>unduh CSV / Excel / JSON]
-```
+<img src="docs/screenshots/00-alur.webp" alt="Alur: unggah data, diperiksa otomatis, diajukan, disetujui walidata, terbit dan diunduh" width="100%">
 
-## Lihat tampilannya
+## Fitur andalan
+
+### Lihat isi data sebelum mengunduh
+Pratinjau tabel, grafik cepat, metadata, dan tombol unduh CSV, Excel, atau JSON.
+
+<img src="docs/screenshots/04-halaman-dataset.webp" alt="Halaman dataset dengan pratinjau dan tombol unduh" width="100%">
+
+### Katalog yang mudah dijelajah
+Cari dataset, saring per topik atau produsen, urutkan yang terbaru atau terpopuler.
+
+<img src="docs/screenshots/03-katalog.webp" alt="Katalog dataset" width="100%">
+
+### Ruang kerja walidata
+Antrean dataset yang menunggu pemeriksaan, lengkap dengan skor kualitas.
+
+<img src="docs/screenshots/05-dasbor-walidata.webp" alt="Dasbor walidata" width="100%">
+
+## Tampilan lain
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/03-katalog.webp" alt="Katalog dataset dengan filter topik dan produsen"><br><sub><b>Katalog</b> — cari dan saring per topik atau produsen.</sub></td>
-    <td width="50%"><img src="docs/screenshots/04-halaman-dataset.webp" alt="Halaman dataset dengan pratinjau tabel dan tombol unduh"><br><sub><b>Halaman dataset</b> — pratinjau, grafik cepat, unduhan.</sub></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/05-dasbor-walidata.webp" alt="Dasbor walidata dengan antrean verifikasi"><br><sub><b>Ruang kerja walidata</b> — antrean verifikasi.</sub></td>
-    <td><img src="docs/screenshots/02-beranda-gelap.webp" alt="Beranda dalam tema gelap"><br><sub><b>Tema gelap</b> — satu klik di tombol bulan/matahari.</sub></td>
+    <td width="50%" valign="top"><img src="docs/screenshots/02-beranda-gelap.webp" alt="Tema gelap"><br><sub><b>Tema gelap</b> — Satu klik di tombol bulan/matahari.</sub></td>
+    <td width="50%" align="center" valign="top"><img src="docs/screenshots/06-hp.webp" alt="Tampilan di HP" width="240"><br><sub><b>Di HP</b> — Nyaman dibuka di HP.</sub></td>
   </tr>
 </table>
-
-<p align="center"><img src="docs/screenshots/06-hp.webp" alt="Beranda di layar HP" width="300"><br><sub>Nyaman dibuka di HP.</sub></p>
 
 ## Fitur utama
 
