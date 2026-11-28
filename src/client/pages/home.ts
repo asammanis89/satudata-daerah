@@ -38,7 +38,7 @@ if (stats) {
     type: 'bar',
     data: {
       labels: pop.map((d) => short(d.title)),
-      datasets: [{ label: 'Unduhan', data: pop.map((d) => Number(d.download_count)), backgroundColor: ['#3b82f6', '#22c55e', '#f97316', '#8b5cf6', '#ec4899'], borderRadius: 8, maxBarThickness: 26 }],
+      datasets: [{ label: 'Unduhan', data: pop.map((d) => Number(d.download_count)), backgroundColor: ['#3b82f6', '#22c55e', '#f97316', '#64748b', '#ec4899'], borderRadius: 8, maxBarThickness: 26 }],
     },
     options: { indexAxis: 'y', maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true }, y: { grid: { display: false } } } },
   });

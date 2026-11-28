@@ -99,7 +99,7 @@ export async function drawAggregate(canvas: HTMLCanvasElement, rows: Cell[][], x
   chart?.destroy();
   chart = new Chart(canvas, {
     type,
-    data: { labels, datasets: [{ label, data: values, backgroundColor: type === 'bar' ? ['#3b82f6', '#22c55e', '#f97316', '#8b5cf6', '#ec4899', '#14b8a6', '#eab308', '#0ea5e9'] : 'rgba(37,99,235,.12)', borderColor: '#2563eb', fill: type === 'line', tension: 0.35, borderRadius: 8, pointRadius: 3, maxBarThickness: 40 }] },
+    data: { labels, datasets: [{ label, data: values, backgroundColor: type === 'bar' ? ['#3b82f6', '#22c55e', '#f97316', '#64748b', '#ec4899', '#14b8a6', '#eab308', '#0ea5e9'] : 'rgba(37,99,235,.12)', borderColor: '#2563eb', fill: type === 'line', tension: 0.35, borderRadius: 8, pointRadius: 3, maxBarThickness: 40 }] },
     options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } },
   });
   return labels.map((l, i) => ({ label: l, value: values[i]! }));
