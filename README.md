@@ -1,57 +1,126 @@
-# SatuData Daerah
+<div align="center">
 
-**Portal data terbuka daerah** — dataset catalogue with DCAT-style metadata, CSV/Excel upload with automatic validation
-and cleaning, a producer → walidata approval workflow, previews, quick charts, CSV/XLSX/JSON downloads and a public REST API.
-Includes an offline **Python** validator that applies the same rules.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/brand/logo-on-dark.svg">
+  <img src="public/brand/logo.svg" alt="SatuData Daerah" height="64">
+</picture>
 
-> ⚠️ **Independent portfolio demonstration.** Not affiliated with the Satu Data Indonesia portal or any institution, and not an
-> official procedure. "Kabupaten Contoh", its agencies and every number are **synthetic**.
+### Data daerah yang sudah diperiksa, tinggal unduh
+
+Portal data terbuka: dataset dari tiap dinas diperiksa otomatis dan oleh walidata, lalu terbit untuk diunduh siapa saja.
+
+[**Coba demo langsung →**](https://satudata-daerah-demo.space.fast/) &nbsp;·&nbsp; [Panduan pengguna](docs/USER_GUIDE.md) &nbsp;·&nbsp; [Dokumentasi teknis](#dokumentasi)
+
+![Demo live](https://img.shields.io/badge/demo-live-2563EB?style=flat-square)
+![TypeScript](https://img.shields.io/badge/TypeScript-0F172A?style=flat-square&logo=typescript&logoColor=white)
+![Hono](https://img.shields.io/badge/Hono-0F172A?style=flat-square&logo=hono&logoColor=white)
+![Python](https://img.shields.io/badge/Python_3-0F172A?style=flat-square&logo=python&logoColor=white)
+![Tes](https://img.shields.io/badge/tes-56%2F56_%2B_9_Python-2563EB?style=flat-square)
+
+<img src="docs/screenshots/01-beranda.webp" alt="Beranda SatuData Daerah: banner foto sawah, kotak pencarian, kartu jumlah dataset, baris data, unduhan" width="100%">
+
+</div>
+
+> **Demo portofolio independen.** Tidak berafiliasi dengan portal Satu Data Indonesia atau instansi mana pun, dan bukan prosedur
+> resmi. "Kabupaten Contoh", dinas-dinasnya, dan semua angka **sintetis**.
+
+## Apa ini?
+
+Data dari dinas sering tersimpan dalam format yang berbeda-beda dan susah dipakai ulang. Di SatuData Daerah, produsen data
+mengunggah CSV atau Excel, sistem **memeriksa isinya secara otomatis** (kolom kosong, baris ganda, format angka Indonesia,
+tanggal), memberi **skor kualitas**, lalu walidata menyetujui sebelum dataset terbit. Pengunjung bisa melihat isinya dalam
+tabel dan grafik, lalu mengunduhnya sebagai CSV, Excel, atau JSON, tanpa perlu akun.
+
+## Alur kerjanya
+
+```mermaid
+flowchart LR
+  A[Produsen data<br/>mengunggah CSV / Excel] --> B[Pemeriksaan otomatis<br/>+ skor kualitas]
+  B --> C[Diajukan]
+  C --> D{Walidata}
+  D -- setujui --> E[Terbit di katalog]
+  D -- minta revisi --> A
+  E --> F[Warga melihat tabel & grafik,<br/>unduh CSV / Excel / JSON]
+```
+
+## Lihat tampilannya
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/03-katalog.webp" alt="Katalog dataset dengan filter topik dan produsen"><br><sub><b>Katalog</b> — cari dan saring per topik atau produsen.</sub></td>
+    <td width="50%"><img src="docs/screenshots/04-halaman-dataset.webp" alt="Halaman dataset dengan pratinjau tabel dan tombol unduh"><br><sub><b>Halaman dataset</b> — pratinjau, grafik cepat, unduhan.</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/05-dasbor-walidata.webp" alt="Dasbor walidata dengan antrean verifikasi"><br><sub><b>Ruang kerja walidata</b> — antrean verifikasi.</sub></td>
+    <td><img src="docs/screenshots/02-beranda-gelap.webp" alt="Beranda dalam tema gelap"><br><sub><b>Tema gelap</b> — satu klik di tombol bulan/matahari.</sub></td>
+  </tr>
+</table>
+
+<p align="center"><img src="docs/screenshots/06-hp.webp" alt="Beranda di layar HP" width="300"><br><sub>Nyaman dibuka di HP.</sub></p>
+
+## Fitur utama
 
 | | |
 |---|---|
-| Status | DEPLOYED (verified 2026-11-27, see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)) |
-| Live demo | https://satudata-daerah-demo.space.fast/ — public API: `/api/v1/datasets` |
-| Stack | TypeScript · Hono · zod · Vite · Bootstrap 5.3 · Chart.js · read-excel-file / write-excel-file · Python 3 (tools) |
-| Runtime | Spacefast Functions (worker) + static CDN; Node 22 locally |
-| Database | Space DB via D1 API (MySQL); SQLite locally; tested on SQLite and MariaDB |
-| Tests | 44 Vitest (SQLite and MariaDB) + 9 Python unittest + TS↔Python parity ([docs/TEST_REPORT.md](docs/TEST_REPORT.md)) |
+| **Katalog** | pencarian, filter topik/produsen, urutan terbaru atau terpopuler |
+| **Halaman dataset** | metadata, struktur kolom, pratinjau bertahap, grafik cepat, riwayat versi |
+| **Unduh** | CSV, Excel (XLSX), JSON |
+| **Pemeriksaan otomatis** | deteksi pemisah, jenis kolom, angka format Indonesia (`1.234,5`), tanggal, baris ganda, sel kosong |
+| **Persetujuan walidata** | draf → diajukan → terbit, atau revisi dengan catatan; versi lama tetap tayang selama versi baru diperiksa |
+| **Alat Python** | `tools/datacheck.py` menjalankan aturan pemeriksaan yang sama tanpa internet |
+| **Untuk pengembang** | API data terbuka baca-saja di `/api/v1` (tersembunyi dari menu utama, ada di bagian "Untuk pengembang aplikasi") |
+| **Tampilan** | tema terang/gelap, animasi halus, halaman admin "Tampilan Situs" |
 
-## Features
-- **Public portal:** search, filter by topic/producer, sort, paginate; dataset page with metadata, column structure, paged preview,
-  quick chart builder (group by + sum/avg/count, bar/line), downloads (CSV, Excel, JSON), version history, API snippet
-- **Open data API** `/api/v1` (read-only, JSON, CORS `*`): datasets, metadata, typed rows with paging, downloads, topics, producers, stats
-- **Data processing** (`src/shared/table.ts`): RFC 4180 CSV parser with `, ; tab` detection, BOM/CRLF handling, null tokens,
-  type inference (integer, decimal, year, date, month, text), Indonesian number notation (`1.234,5`), date normalisation,
-  limits, duplicate/ragged/empty detection, quality score — run in the browser for instant preview and again on the server
-- **Excel upload:** first sheet read in the browser (dates preserved) and converted to CSV; the server re-validates
-- **Workflow:** draft → diajukan → terbit, or revisi with a note; published datasets keep serving the last approved version while
-  an update is reviewed; version numbers never reused; metadata completeness check before submission
-- **Roles:** produsen data (own organization only), walidata (verify/publish), admin (everything incl. topics, producers, accounts, audit log)
-- **Python tool** `tools/datacheck.py`: same validation offline, JSON report, writes a cleaned CSV
+## Coba sendiri
 
-## Demo accounts
-Password for all: `Demo12345` — `produsen@satudata-demo.test` (Dinkes), `produsen2@satudata-demo.test` (Disdik),
-`walidata@satudata-demo.test`, `admin@satudata-demo.test`. Sample upload files are in [`samples/`](samples).
+1. Buka **https://satudata-daerah-demo.space.fast/** untuk menjelajah katalog tanpa akun.
+2. Untuk ruang kerja, masuk dengan akun demo (kata sandi semua akun: `Demo12345`).
 
-## Run locally
+| Peran | Email | Yang bisa dicoba |
+|---|---|---|
+| Produsen data (Dinkes) | `produsen@satudata-demo.test` | buat dataset, unggah CSV/Excel, ajukan |
+| Walidata | `walidata@satudata-demo.test` | periksa, setujui, minta revisi |
+| Administrator | `admin@satudata-demo.test` | semua fitur, topik, produsen, akun, log |
+
+Contoh file untuk diunggah ada di folder [`samples/`](samples).
+
+## Teknologi
+
+| Bagian | Yang dipakai |
+|---|---|
+| Tampilan | TypeScript, Vite (multi-halaman), Bootstrap 5.3, Chart.js, GSAP |
+| Server | Hono di Spacefast Functions, validasi dengan zod |
+| Database | Space DB (MySQL) di produksi, SQLite di komputer lokal |
+| Data | read-excel-file, write-excel-file, Python 3 (alat offline) |
+
+## Kualitas & keamanan
+
+- **56 tes otomatis** (SQLite) + **9 tes Python**, plus tes kesamaan hasil TypeScript ↔ Python; rangkaian tes juga diuji di MariaDB 10.4.
+- Diuji di browser pada layar desktop dan HP, lalu dicek ulang di situs live.
+- Dataset yang belum terbit tidak pernah keluar lewat API publik; unggahan dibatasi ukuran, jumlah baris, dan jenisnya.
+
+Detail: [laporan uji](docs/TEST_REPORT.md) · [review keamanan](docs/SECURITY_REVIEW.md)
+
+## Jalankan di komputer
+
+Butuh Node.js 22.5 atau lebih baru (dan Python 3 untuk alat offline).
+
 ```bash
 npm install
-npm run dev     # API http://127.0.0.1:8789 (SQLite, seeded) + web http://localhost:5175
+npm run dev     # API http://127.0.0.1:8789 (SQLite, data demo terisi otomatis) + web http://localhost:5175
 python -I tools/datacheck.py samples/posyandu-format-indonesia.csv --clean bersih.csv
 ```
 
-## Quality gates
-```bash
-npm run typecheck && npm test && npm run build && npm audit
-python -I -m unittest discover -s tools -v
-TEST_MYSQL_URL=mysql://user:pass@127.0.0.1:3307/satudata_test npm test
-```
+## Dokumentasi
 
-## Documentation
-[Product spec](docs/PRODUCT_SPEC.md) · [Architecture](docs/ARCHITECTURE.md) · [Database](docs/DATABASE_DESIGN.md) ·
-[API](docs/API_DOCUMENTATION.md) · [Design system](docs/DESIGN_SYSTEM.md) · [User guide (ID)](docs/USER_GUIDE.md) ·
-[Test report](docs/TEST_REPORT.md) · [Security review](docs/SECURITY_REVIEW.md) · [Deployment](docs/DEPLOYMENT.md) ·
-[Attributions](OPEN_SOURCE_ATTRIBUTIONS.md)
+[Spesifikasi produk](docs/PRODUCT_SPEC.md) · [Arsitektur](docs/ARCHITECTURE.md) · [Database](docs/DATABASE_DESIGN.md) ·
+[API](docs/API_DOCUMENTATION.md) · [Sistem desain](docs/DESIGN_SYSTEM.md) · [Panduan pengguna](docs/USER_GUIDE.md) ·
+[Laporan uji](docs/TEST_REPORT.md) · [Review keamanan](docs/SECURITY_REVIEW.md) · [Deployment](docs/DEPLOYMENT.md) ·
+[Atribusi open source](OPEN_SOURCE_ATTRIBUTIONS.md)
 
-## License
-No license chosen yet — the author should add a `LICENSE` file before publishing the repository.
+Bagian dari [portofolio 10 aplikasi web layanan publik](https://github.com/asammanis89/government-portfolio).
+Foto banner: Silas Baisch / Unsplash.
+
+## Lisensi
+
+Belum ada lisensi. Lisensi pustaka pihak ketiga: lihat [OPEN_SOURCE_ATTRIBUTIONS.md](OPEN_SOURCE_ATTRIBUTIONS.md).

@@ -426,3 +426,5 @@ body { transition: background-color 0.3s ease, color 0.3s ease; }
 table.visually-hidden { display: block !important; }
 .topic-tile > span:last-child { min-width: 0; }
 .topic-tile .name { overflow-wrap: anywhere; }
+/* The ripple rule sets .theme-toggle to position: relative; keep the sign-in toggle pinned to its corner. */
+.theme-toggle.auth-theme { position: absolute; }
