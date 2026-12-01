@@ -9,7 +9,7 @@
 
 Portal data terbuka: dataset dari tiap dinas diperiksa otomatis dan oleh walidata, lalu terbit untuk diunduh siapa saja.
 
-[**Coba demo langsung →**](https://satudata-daerah-demo.space.fast/) &nbsp;·&nbsp; [Panduan pengguna](docs/USER_GUIDE.md) &nbsp;·&nbsp; [Dokumentasi teknis](#dokumentasi)
+[**Coba demo langsung →**](https://satudata-daerah-demo.space.fast/) &nbsp;·&nbsp; [Tentang aplikasi](https://satudata-daerah-demo.space.fast/tentang.html) &nbsp;·&nbsp; [Panduan pengguna](docs/USER_GUIDE.md) &nbsp;·&nbsp; [Dokumentasi teknis](#dokumentasi)
 
 ![Demo live](https://img.shields.io/badge/demo-live-2563EB?style=flat-square)
 ![TypeScript](https://img.shields.io/badge/TypeScript-0F172A?style=flat-square&logo=typescript&logoColor=white)
