@@ -428,3 +428,18 @@ table.visually-hidden { display: block !important; }
 .topic-tile .name { overflow-wrap: anywhere; }
 /* The ripple rule sets .theme-toggle to position: relative; keep the sign-in toggle pinned to its corner. */
 .theme-toggle.auth-theme { position: absolute; }
+
+/* Layout audit 2026-12-01: no clipped labels, no sideways page scroll. */
+/* Menu links never shrink: a link that does not fit moves into "Lainnya" instead of being cut. */
+:where(.pillbar, .site-nav, [data-overflow]) > a { flex-shrink: 0; }
+/* Keeps absolutely positioned helpers (visually-hidden header labels) inside the table's scroll area. */
+.table-responsive { position: relative; }
+/* The workspace drops the container padding; on phones the rows' negative gutters then stuck out 8 px. */
+@media (max-width: 575.98px) { .workspace-main { padding-inline: 0.75rem; } }
+/* The open page sits inside "Lainnya": mark the toggle like an active pill. */
+.pillbar .overflow-menu-nav:has(.dropdown-item.active) .overflow-toggle { background: #fff; color: var(--blue-dark); }
+[data-bs-theme='dark'] .pillbar .overflow-menu-nav:has(.dropdown-item.active) .overflow-toggle { background: #2563eb; color: #fff; }
+/* Links moved into the menu must not keep the light-on-blue pill colours. */
+.pillbar .dropdown-menu a.dropdown-item { color: var(--bs-body-color); }
+.pillbar .dropdown-menu a.dropdown-item:hover { color: var(--bs-body-color); background: var(--bs-tertiary-bg); }
+.pillbar .dropdown-menu a.dropdown-item.active { color: #fff; background: var(--bs-primary); }
