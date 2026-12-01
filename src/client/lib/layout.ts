@@ -121,6 +121,7 @@ export function mountPublic(activeKey: string) {
     ['katalog', '/katalog.html', 'grid-3x3-gap-fill', 'Katalog Data'],
     ['topik', '/#topik', 'tags-fill', 'Topik'],
     ['populer', '/katalog.html?sort=popular', 'fire', 'Terpopuler'],
+    ['tentang', '/tentang.html', 'info-circle-fill', 'Tentang'],
   ];
   const year = new Date().getFullYear();
   setHtml(
@@ -141,7 +142,7 @@ export function mountPublic(activeKey: string) {
         <p class="mb-0">Proyek portofolio independen. Semua dataset adalah data sintetis untuk wilayah fiktif "Kabupaten Contoh".
         Tidak terhubung dengan portal Satu Data Indonesia atau instansi pemerintah mana pun.</p></div>
       <div class="col-6 col-md-3"><h2>Jelajahi</h2><ul><li><a href="/katalog.html">Katalog data</a></li><li><a href="/katalog.html?sort=popular">Paling banyak diunduh</a></li><li><a href="/#topik">Topik</a></li></ul></div>
-      <div class="col-6 col-md-4"><h2>Lainnya</h2><ul><li><a href="/masuk.html">Masuk untuk produsen data</a></li><li><a href="/api.html">Untuk pengembang aplikasi</a></li></ul></div>
+      <div class="col-6 col-md-4"><h2>Lainnya</h2><ul><li><a href="/tentang.html">Tentang aplikasi ini</a></li><li><a href="/masuk.html">Masuk untuk produsen data</a></li><li><a href="/api.html">Untuk pengembang aplikasi</a></li></ul></div>
     </div><div class="bottom d-flex flex-wrap justify-content-between gap-2"><span>© ${year} SatuData Daerah · demo portofolio</span><span>Foto banner: Silas Baisch / Unsplash</span></div></div></footer>`,
   );
   $('#main')!.append(page);
